@@ -35,7 +35,7 @@ With git installed, configure your username:
 To get started, clone the repository to your local machine (this clones this 'Welcome' repository):
 
     git clone https://github.com/CUFCTL/dlbd-ci.git
-    cd Welcome
+    cd dlbd-ci
     git remote add origin https://github.com/CUFCTL/dlbd-ci.git
     git push -u origin master
 
