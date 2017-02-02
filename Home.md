@@ -24,7 +24,7 @@ Deep Learning is currently a very popular paradigm of machine learning research 
 
 <a name="professional" />
 ## Professional Development
-[[LaTeX Intro]]
+[[LaTeX Introduction]]
 
 <a name="activities" />
 ## Student Involvement
