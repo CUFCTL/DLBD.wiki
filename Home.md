@@ -18,7 +18,7 @@ Deep Learning is currently a very popular paradigm of machine learning research 
 
   * [Deep Learning Tutorial](http://deeplearning.net/tutorial/deeplearning.pdf)
   * [A beginner's introduction to deep learning](http://hyperverge.co/a-beginners-introduction-to-deep-learning/)
-  * Any video on Youtube (or comparable site) explaining deep learning concepts, computer vision, machine learning, etc.  NOTE: Videos by Andrew Ng are very good at introductory deep learning concepts.
+  * Deep learning lectures are widely available on Youtube.  Exceptional talks are available from the following: Yoshua Bengio, Andrew Ng, etc.
 
 3. If you have never used Git, or need a small refresher, you can read through the material provided in [[Github Introduction]]
 
