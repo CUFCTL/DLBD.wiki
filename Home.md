@@ -1,10 +1,10 @@
 Welcome to the Deep Learning/Big Data wiki!
 
 1. <a href="what">What is DLBD-CI?</a>
-2. <a href="prelim">Preliminary Actions</a>
-3. <a href="professional">Professional Development</a>
-3. <a href="activities">Student Involvement</a>
-4. <a href="related">Related Research</a>
+1. <a href="prelim">Preliminary Actions</a>
+1. <a href="professional">Professional Development</a>
+1. <a href="activities">Student Involvement</a>
+1. <a href="related">Related Research</a>
 
 <a name="what" />
 ## What is DLBD-CI?
