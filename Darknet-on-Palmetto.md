@@ -60,12 +60,12 @@ endif
 ifeq ($(GPU), 1)
 COMMON+= -DGPU -I/software/cuda-toolkit/8.0.44/include/
 CFLAGS+= -DGPU
-LDFLAGS+= -L/software/cuda-toolkit/7.5.18/lib64 -lcuda -lcudart -lcublas -lcurand
+LDFLAGS+= -L/software/cuda-toolkit/8.0.44/lib64 -lcuda -lcudart -lcublas -lcurand
 endif
 
 ifeq ($(CUDNN), 1)
-COMMON+= -DCUDNN -I/scratch2/${USER}/DeepROAD/cuDNNv5.1_CUDAv7.5/include/
+COMMON+= -DCUDNN -I/software/cuda-toolkit/cuDNN-8.0v5.1/include/
 CFLAGS+= -DCUDNN
-LDFLAGS+= -L/scratch2/${USER}/DeepROAD/cuDNNv5.1_CUDAv7.5/lib64/ -lcudnn
+LDFLAGS+= -L/software/cuda-toolkit/cuDNN-8.0v5.1/lib64 -lcudnn
 endif
 ```
