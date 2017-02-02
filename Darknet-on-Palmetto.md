@@ -99,4 +99,10 @@ After loading all appropriate modules (this will need to be done every time you 
 
 <a name="testing" />
 # Testing and Execution of Darknet
-Once you have successfully created you environment on 
+Once you have successfully created you environment on a GPGPU node with the correct modules you can test your installation by issuing the following command from the Darknet home directory:
+
+```
+./darknet
+# Output
+usage ./darknet <function>
+```
