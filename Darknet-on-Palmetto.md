@@ -1,5 +1,10 @@
 Below you will find instructions on how to install Darknet and set all dependencies and modules correctly for use on the Palmetto Cluster.
 
+  * <a href="#installation">First time setup of Darknet on Palmetto</a>
+  * <a href="#module-add">Already installed Darknet on Palmetto</a>
+
+<a name="installation" />
+# Installation (only needs to occur once)
 First, a node with a GPU is required to compile Darknet correctly.  Use the following command to create an interactive job on a node with a GPGPU:
 
 ```
@@ -18,7 +23,7 @@ module add opencv/2.4.9 ffmpeg/2.4
 module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
 ```
 
-## Installation of Darknet
+## Setup Darknet
 First clone the Darknet git repository.
 ```
 git clone https://github.com/pjreddie/darknet.git
@@ -68,4 +73,20 @@ COMMON+= -DCUDNN -I/software/cuda-toolkit/cuDNN-8.0v5.1/include/
 CFLAGS+= -DCUDNN
 LDFLAGS+= -L/software/cuda-toolkit/cuDNN-8.0v5.1/lib64 -lcudnn
 endif
+```
+
+## Building Darknet
+After loading all appropriate modules (this will need to be done every time you log onto Palmetto, cloning the repository and editing the Makefile, the software can then be compiled.  Simply type `make` in the directory with the Makefile.  This process may take a few minutes since we are building with support for OpenCV, CUDA, and cuDNN.
+
+
+
+<a name="module-add" />
+# Module Setup
+If you have already installed Darknet in your home directory, you may simply need to load the correct modules to get started with using it.  Below is the command to add all the appropriate modules the Darknet was built with.
+
+```
+module purge
+module add gcc/6.1.0 anaconda/4.2.0
+module add opencv/2.4.9 ffmpeg/2.4
+module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
 ```
