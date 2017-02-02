@@ -2,6 +2,7 @@ Below you will find instructions on how to install Darknet and set all dependenc
 
   * <a href="#installation">First time setup of Darknet on Palmetto</a>
   * <a href="#module-add">Already installed Darknet on Palmetto</a>
+  * <a href="#testing">Testing Darknet</a>
 
 <a name="installation" />
 # Installation (only needs to occur once)
@@ -90,3 +91,6 @@ module add gcc/6.1.0 anaconda/4.2.0
 module add opencv/2.4.9 ffmpeg/2.4
 module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
 ```
+
+<a name="testing" />
+# Testing and Execution of Darknet
