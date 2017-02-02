@@ -17,7 +17,7 @@ qsub -I -v cores=8 -l select=1:ncpus=8:mem=10gb:ngpus=1:gpu_model=k40,walltime=6
 ```
 ```
 module purge
-module add gcc/6.1.0 anaconda/4.2.0
+module add gcc/4.8.1 anaconda/4.2.0
 module add opencv/2.4.9 ffmpeg/2.4
 module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
 ```
@@ -37,7 +37,7 @@ Now you will need to add the appropriate modules for dependencies of Darknet.
 NOTE: OpenCV and CUDa are optional; however, the framework runs much more efficiently with them installed.
 ```
 module purge
-module add gcc/6.1.0 anaconda/4.2.0
+module add gcc/4.8.1 anaconda/4.2.0
 module add opencv/2.4.9 ffmpeg/2.4
 module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
 ```
