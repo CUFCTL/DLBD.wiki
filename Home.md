@@ -12,6 +12,7 @@ Welcome to the Deep Learning/Big Data wiki!
 Deep Learning is currently a very popular paradigm of machine learning research used for applications like image processing, natural language processing, and vehicle control (just to name a few).  Deep Learning has become so successful in recent years due in part to the availability of modern high-performance computing resources such as GPGPUs, but also because of the sudden influx of massive amounts of data for training huge neural networks.  The goal of this Creative Inquiry is to expose students to Deep Learning, gain an understanding of how networks operate, understand how network creation and performance is directly affected by the training set as well best practices for designing training sets to meet specific goals.  Students should expect exposure to high-performance computing hardware, cutting-edge machine learning software, and sensors used in dataset creation.
 
 <a name="prelim"/>
+## Preliminary Actions
 1. Obtain a Palmetto Account.  This can be done by going to [Palmetto Cluster](https://www.palmetto.clemson.edu/palmetto/) and click 'New Account' in the green box.  In the advisor box, enter 'Melissa Smith' and in research abstract enter 'Deep Learning Creative Inquiry student'.  This may take a few days to take effect, so be patient.
 2. Begin research in your free time about deep learning, dataset creation/manipulation, computer vision, or any topic related to the aforementioned.  Any knowledge gained will help during this creative inquiry.  A few references to get started with deep learning are:
 * [Deep Learning Tutorial](http://deeplearning.net/tutorial/deeplearning.pdf)
@@ -20,10 +21,13 @@ Deep Learning is currently a very popular paradigm of machine learning research 
 3. If you have never used Git, or need a small refresher, you can read through the material provided in [[Github Introduction]]
 
 <a name="professional"/>
+## Professional Development
 [[LaTeX Intro]]
 
 <a name="activities"/>
+## Student Involvement
 During the semester, students involved in this CI will be exposed to deep learning fundamentals, aide in dataset creation/manipulation for deep learning applications, testing and validation of deep learning models, and investigation of computer vision techniques for enhancing datasets for more optimal training.
 
 <a name="related"/>
+## Related Research
 To be added.
