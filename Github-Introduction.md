@@ -3,7 +3,7 @@
 Here is a quick introduction to the Github commands and operations that you should
 familiarize yourself with so that all commits to repositories can be done on Github.
 Some of this reference material was taken from
-[CUFCTFACE](https://github.com/CUFCTFACE/face-recognition/blob/master/CONTRIBUTING.md).
+[CUFCTFACE](https://github.com/CUFCTL/face-recognition/wiki/Git-Basics).
 
 ## What is GitHub?
 
