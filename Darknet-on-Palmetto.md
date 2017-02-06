@@ -1,8 +1,19 @@
 Below you will find instructions on how to install Darknet and set all dependencies and modules correctly for use on the Palmetto Cluster.
 
+  * <a href="#explanation">What is Darknet</a>
   * <a href="#module-add">Already installed Darknet on Palmetto</a>
   * <a href="#installation">First time setup of Darknet on Palmetto</a>
   * <a href="#testing">Testing Darknet</a>
+
+<a name="explanation" />
+# What is Darknet?
+Darknet is an open source neural network framework written in C and CUDA.  It is easy to install and supports CPU and GPU computation.  Some of the important features of Darknet include YOLO (Real-time object detection), Nightmare, and RNNs.  For this creative inquiry, we will be focusing solely on the YOLO piece of the framework; however, if you have interest to explore the others, you are more than welcome to at [Darknet](http://pjreddie.com/darknet/).
+
+Since its inception, YOLO has been built upon leading to YOLOv2 which at the time of this writing is a state-of-the-art, real-time object detection system capable of processing 40-90 FPS with mAP on VOC 2007 of 78.6%.
+
+### How It Works
+Apply a single neural network to the full image which divides the image into regions and predicts bounding boxes and probabilities for each region.  Bounding boxes are then weighted by predicted probabilities.
+![](http://pjreddie.com/media/image/model2.png)
 
 <a name="module-add" />
 # Module Setup
