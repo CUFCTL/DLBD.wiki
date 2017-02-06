@@ -1,0 +1,34 @@
+# BMW Label Detection (Dataset Augmentation)
+
+This Wiki page gives information about the BMW label dataset including how to download the dataset, what is provided in that download as well as some of the things that should be done with the dataset.
+
+## Downloading the dataset to your local machine
+This data was provided by BMW with the caveat that we do not distribute the data.  With that said, once you download the data, keep it on your local machine or on your Palmetto user account (don't post anywhere or make it available for anyone else to gain access, i.e. Github, etc.).  There are 2 ways to download the dataset (NOTE: this URL will only work if you are on the Clemson network, so it is necessary to either be on campus or use a VPN to retrieve the data):
+  * If you are on your local machine simply <a href="http://130.127.248.47/BMW_Labels.zip">Download BMW Labels</a>
+  * If you want to put the dataset on Palmetto where you will be working simply download it via:
+```
+curl -O http://130.127.248.47/BMW_Labels.zip
+```
+
+You will be required to enter a password once you have downloaded the dataset, which will be provided on a different channel (you will receive the password on the CUFCTLDLBD Slack Group).
+
+## Task for dataset augmentation/manipulation
+Provided with the dataset is a python script which will aide you in completing the task for data augmentation and manipulation.  The comments present in this file show where adding and modifying code is necessary to create the dataset.  However, before modifying this file, it may be necessary to simply test out some image processing techniques on the images.
+
+For *label manipulations*, you should begin thinking of types of image manipulation can be done and think of how each one could coincide with an actual scenario that would be encountered in a warehouse.  For example, you could perform Gaussian Blur on the labels before placing them on a background to simulate the camera not being completely steady when the detection system is running.  Feel free to go as in-depth with this study as you feel necessary (i.e. using multiple image processing techniques simultaneously or pipelined to achieve a different result).  Some helpful links that may point you in the right direction include:
+  * <a href="http://docs.opencv.org/3.0-beta/doc/py_tutorials/py_tutorials.html">OpenCV Python Tutorials</a>
+  * <a href="http://docs.opencv.org/3.0-beta/doc/py_tutorials/py_imgproc/py_table_of_contents_imgproc/py_table_of_contents_imgproc.html#py-table-of-content-imgproc">Image Processing in OpenCV</a>
+  * <a href="https://media.readthedocs.org/pdf/opencv-python-tutroals/latest/opencv-python-tutroals.pdf">OpenCV-Python Tutorials Documentation</a>
+
+For this task you can simply take a few images from the dataset provided and perform the aforementioned image transformations on them.  This will give you an idea of how the labels will look once placed in the dataset.
+
+Once you have some image processing techniques ready that you feel warrant creation of the entire dataset, you can move on to modifying the provided script.  You can modify it in a way to incorporate your chosen image processing techniques as well as make other modifications that will make your dataset unique.
+
+As stated before, the comments in the file should help you read the code and make out the general idea of what is going on as well as lead you to the correct places for you to add code.  A few of the things that you should add to the script for dataset generation include:
+  * Background selections
+  * Label manipulations
+  * Other ways to modify the label/entire image for testing object detection networks
+
+You are free to choose whichever backgrounds you would like for creating your dataset.  This may be handpicking backgrounds that you think mimic the warehouse or downloading a dataset (similar to what we already have shown) and using those images as the backgrounds.
+
+Please feel free to post or private message on Slack (to Eddie or Jesse) if you have any questions/comments.
