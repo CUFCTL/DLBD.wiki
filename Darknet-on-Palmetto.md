@@ -13,6 +13,7 @@ Since its inception, YOLO has been built upon leading to YOLOv2 which at the tim
 
 ### How It Works
 Apply a single neural network to the full image which divides the image into regions and predicts bounding boxes and probabilities for each region.  Bounding boxes are then weighted by predicted probabilities.
+
 ![](http://pjreddie.com/media/image/model2.png)
 
 <a name="module-add" />
