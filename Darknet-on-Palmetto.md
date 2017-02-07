@@ -36,6 +36,8 @@ module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
 
 <a name="installation" />
 # Installation (only needs to occur once)
+Before trying to install Darknet on Palmetto, make sure to go through the short tutorial on accessing Palmetto which can be found at [[Palmetto Cluster]].  After reading this short documentation you are ready to install.
+
 First, a node with a GPU is required to compile Darknet correctly.  Use the following command to create an interactive job on a node with a GPGPU:
 
 ```
