@@ -130,7 +130,7 @@ mkdir /home/${USER}/darknet/weights
 cd /home/${USER}/darknet/weights
 
 # Download the weights from pjreddie's website
-wget http://pjreddit.com/media/files/yolo.weights
+wget http://pjreddie.com/media/files/yolo.weights
 ```
 
 With the weights file downloaded (and model file already available in `cfg` directory), can we now run a few tests and make sure that it works correctly.  To use the pretrained network to run a simple object detection, use the following command:
