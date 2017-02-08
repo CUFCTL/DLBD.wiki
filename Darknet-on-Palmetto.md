@@ -140,7 +140,39 @@ With the weights file downloaded (and model file already available in `cfg` dire
 cd /home/${USER}/darknet
 
 # Run the detector
-./darknet yolo test cfg/yolo.cfg weights/yolo.weights data/dog.jpg
+./darknet detector test cfg/coco.data cfg/yolo.cfg weights/yolo.weights data/dog.jpg
+```
+
+By running the YOLO detector you will get a similar output to the following:
+
+```
+layer     filters    size              input                output
+    0 conv     32  3 x 3 / 1   416 x 416 x   3   ->   416 x 416 x  32
+    1 max          2 x 2 / 2   416 x 416 x  32   ->   208 x 208 x  32
+    2 conv     64  3 x 3 / 1   208 x 208 x  32   ->   208 x 208 x  64
+    ........
+   28 conv   1024  3 x 3 / 1    13 x  13 x3072   ->    13 x  13 x1024
+   29 conv    425  1 x 1 / 1    13 x  13 x1024   ->    13 x  13 x 425
+   30 detection
+Loading weights from weights/yolo.weights...Done!
+data/dog.jpg: Predicted in 0.050000 seconds.
+car: 54%
+bicycle: 51%
+dog: 56%
 ```
 
 ![](http://pjreddie.com/media/image/Screen_Shot_2016-11-17_at_11.14.54_AM.png)
+
+Darknet prints objects which are detected, the confidence in those objects and then how long it takes to make the predictions for each object.  Since we compiled with OpenCV (and assuming you have started your Palmetto session with the -X flag for display), you will see an image displayed with the original image and the detections.  It also saves the result in `predictions.png` which is the output if you don't compile Darknet with OpenCV as well.  You can copy the `predictions.png` using FileZilla (or equivalent) to your machine to view the detections.  On the K40 nodes you should get about 0.05 seconds for inference time (prediction time).
+
+Included with the repo are a few more images that you can try with this model including `data/eagle.jpg`, `data/dog.jpg`, `data/person.jpg`, and `data/horses.jpg`.
+
+### Change Detection Threshold
+By default, YOLO displays objects detected at a confidence of .25 or higher.  If some objects are not getting detected in your images, you can pass the `-thresh <val>` flag to the `detector` command to display more bounding boxes.  This may allow for more objects to get picked up but will also draw boxes that are false positives.  For example, if the threshold is set to 0:
+
+```
+./darknet detector test cfg/coco.data cfg/yolo.cfg weights/yolo.weights data/dog.jpg -thresh 0
+```
+With the threshold set to 0, every bounding box that is generated (even with a probability of 0) is displayed and looks as follows:
+
+![](http://pjreddie.com/media/image/Screen_Shot_2016-11-17_at_12.03.22_PM.png)
