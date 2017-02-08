@@ -16,6 +16,7 @@ Deep Learning is currently a very popular paradigm of machine learning research 
 1. Obtain a Palmetto Account.  This can be done by going to [Palmetto Cluster](https://www.palmetto.clemson.edu/palmetto/) and click 'New Account' in the green box.  In the advisor box, enter 'Melissa Smith' and in research abstract enter 'Deep Learning Creative Inquiry student'.  This may take a few days to take effect, so be patient.  Once you have an account, [[Palmetto Cluster]] can provide some basic information about the Palmetto cluster along with information about installing and using software in the cluster environment.
 2. Begin research in your free time about deep learning, dataset creation/manipulation, computer vision, or any topic related to the aforementioned.  Any knowledge gained will help during this creative inquiry.  A few references to get started with deep learning are:
 
+  * [Deep Learning Book](http://www.deeplearningbook.org)
   * [Deep Learning Tutorial](http://deeplearning.net/tutorial/deeplearning.pdf)
   * [A beginner's introduction to deep learning](http://hyperverge.co/a-beginners-introduction-to-deep-learning/)
   * Deep learning lectures are widely available on Youtube.  Exceptional talks are available from the following: Yoshua Bengio, Andrew Ng, etc.
