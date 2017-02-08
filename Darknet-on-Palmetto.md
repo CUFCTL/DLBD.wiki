@@ -42,9 +42,9 @@ First, a node with a GPU is required to compile Darknet correctly.  Use the foll
 
 ```
 # Request a K20 Node
-qsub -I -v cores=8 -l select=1:ncpus=8:mem=10gb:ngpus=1:gpu_model=k20,walltime=6:00:00
+qsub -X -I -v cores=8 -l select=1:ncpus=8:mem=10gb:ngpus=1:gpu_model=k20,walltime=6:00:00
 # Request a K40 Node
-qsub -I -v cores=8 -l select=1:ncpus=8:mem=10gb:ngpus=1:gpu_model=k40,walltime=6:00:00
+qsub -X -I -v cores=8 -l select=1:ncpus=8:mem=10gb:ngpus=1:gpu_model=k40,walltime=6:00:00
 ```
 
 Now you will need to add the appropriate modules for dependencies of Darknet.
