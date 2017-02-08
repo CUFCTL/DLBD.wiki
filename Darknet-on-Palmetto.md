@@ -142,3 +142,5 @@ cd /home/${USER}/darknet
 # Run the detector
 ./darknet yolo test cfg/yolo.cfg weights/yolo.weights data/dog.jpg
 ```
+
+![](http://pjreddie.com/media/image/Screen_Shot_2016-11-17_at_11.14.54_AM.png)
