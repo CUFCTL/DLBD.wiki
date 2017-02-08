@@ -176,3 +176,26 @@ By default, YOLO displays objects detected at a confidence of .25 or higher.  If
 With the threshold set to 0, every bounding box that is generated (even with a probability of 0) is displayed and looks as follows:
 
 ![](http://pjreddie.com/media/image/Screen_Shot_2016-11-17_at_12.03.22_PM.png)
+
+### Use your own images
+We don't always want to use the test images that come with the build; we are more interested in seeing how the model performs on our custom data.  For this we can create another directory on Palmetto for personal images and use them for processing.  You can simply create a directory on Palmetto (preferably in your personal scratch2 directory) and move all the images to that location.
+
+```
+# On Palmetto
+mkdir /scratch2/${USER}/yolo-test-images
+```
+
+After the directory for images is created on Palmetto, you can use either FileZilla or `scp` to copy the images to test to Palmetto.  An examples `scp` command to copy a given image to the created directory is shown here:
+
+```
+scp <path-to-file>/<filename> <username>@user.palmetto.clemson.edu:/scratch2/<username>/yolo-test-images/
+```
+
+Once the files are present on the Palmetto, the same command from above can be used for inference on these images.  The following example assumes an image named car1.png was uploaded to the scratch2 directory.
+
+```
+# Change to darknet directory
+cd /home/${USER}/darknet
+
+# Run the detector
+./darknet detector test cfg/coco.data cfg/yolo.cfg weights/yolo.weights /scratch2/${USER}/yolo-test-images/car1.png
