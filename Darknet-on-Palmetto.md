@@ -120,3 +120,25 @@ Once you have successfully created you environment on a GPGPU node with the corr
 # Output
 usage ./darknet <function>
 ```
+
+### Run a few examples
+Darknet does not come pre-installed with any weights or models that can be used for inference; therefore before running any examples, a set of weights and a model file must be downloaded and placed in the correct directory.  We will be using the yolo.weights file to run the examples.  To download the weights to the correct location (after cloning the Darknet repository and building it) run the following set of commands:
+
+```
+# Create a directory for the weights and change to that directory
+mkdir /home/${USER}/darknet/weights
+cd /home/${USER}/darknet/weights
+
+# Download the weights from pjreddie's website
+wget http://pjreddit.com/media/files/yolo.weights
+```
+
+With the weights file downloaded (and model file already available in `cfg` directory), can we now run a few tests and make sure that it works correctly.  To use the pretrained network to run a simple object detection, use the following command:
+
+```
+# Change to the darknet directory
+cd /home/${USER}/darknet
+
+# Run the detector
+./darknet yolo test cfg/yolo.cfg weights/yolo.weights data/dog.jpg
+```
