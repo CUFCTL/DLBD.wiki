@@ -226,4 +226,16 @@ Next we need to generate the label files needed to train Darknet which is in the
 <object-class> <x> <y> <width> <height>
 ```
 
-Where `x`, `y`, `width`, and `height` are relative to the image's width and height.  You can easily generate these labels by running the file `voc_label.py which is provided in the Darknet repository 
+Where `x`, `y`, `width`, and `height` are relative to the image's width and height.  You can easily generate these labels by running the file `voc_label.py` which is provided in the Darknet repository or can be downloaded and executed as follows:
+
+```
+curl -O http://pjreddie.com/media/files/voc_label.py
+python voc_label.py
+```
+
+This script will generate labels in `VOCdevkit/VOC2007/labels/` and `VOCdevkit/VOC2012/labels/` as well as text files containing a list of the image files in each directory.  We would like to use all the images in both to train; therefore, we should create one `.txt` file with all training images.
+
+```
+cat 2007_train.txt 2007_val.txt 2012_*.txt > train.txt
+```
+
