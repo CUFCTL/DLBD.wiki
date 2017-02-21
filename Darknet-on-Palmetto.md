@@ -239,3 +239,24 @@ This script will generate labels in `VOCdevkit/VOC2007/labels/` and `VOCdevkit/V
 cat 2007_train.txt 2007_val.txt 2012_*.txt > train.txt
 ```
 
+This is all that needs to be done for data setup.  Now we can set up the configuration and model files needed for training.  In the Darknet directory, there should be a file `cfg/voc.data` that should be modified to point to the data that you just downloaded and created.
+
+``` 
+  1 classes= 20
+  2 train  = <path-to-voc>/train.txt
+  3 valid  = <path-to-voc>2007_test.txt
+  4 names = data/voc.names
+  5 backup = backup
+```
+
+You can then download the pretrained [Extraction](http://pjreddie.com/darknet/imagenet/#extraction) model which will help the training converge quicker.  If the weights are not present already, you can download them by:
+
+```
+curl -O http://pjreddie.com/media/files/darknet19_448.conv.23
+```
+
+Now we are ready to train the network.  The following command can be invoked to start training the network on the newly created dataset along with configuration files that were just modified.
+
+```
+./darknet detector train cfg/voc.data cfg/yolo-voc.cfg darknet19_448.conv.23
+```
