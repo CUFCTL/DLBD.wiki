@@ -260,3 +260,9 @@ Now we are ready to train the network.  The following command can be invoked to 
 ```
 ./darknet detector train cfg/voc.data cfg/yolo-voc.cfg darknet19_448.conv.23
 ```
+
+### Train on Multiple GPUs
+1. First train on a single GPU for about 1000 iterations to get a base pretrained model: `./darknet detector train data/voc.data yolo-voc.cfg darknet19_448.conv.23`
+2. Halt the training and use the partially trained model (`backup/yolo-voc_1000.weights`) for multi-gpu training: `./darknet detector train data/voc.data yolo-voc.cfg yolo-voc_1000.weights -gpus 0,1,2,3
+
+Note this assumes you have 4 GPUs.  If you only have 2, simply use `-gpus 0,1` flag.
