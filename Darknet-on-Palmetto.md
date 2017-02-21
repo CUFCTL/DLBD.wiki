@@ -4,6 +4,7 @@ Below you will find instructions on how to install Darknet and set all dependenc
   * <a href="#module-add">Already installed Darknet on Palmetto</a>
   * <a href="#installation">First time setup of Darknet on Palmetto</a>
   * <a href="#testing">Testing Darknet</a>
+  * <a href="#training">Training Darknet</a>
 
 <a name="explanation" />
 # What is Darknet?
@@ -199,3 +200,30 @@ cd /home/${USER}/darknet
 
 # Run the detector
 ./darknet detector test cfg/coco.data cfg/yolo.cfg weights/yolo.weights /scratch2/${USER}/yolo-test-images/car1.png
+```
+
+<a name="training" />
+# Training YOLO
+You can train YOLO from scratch if you would like to experiment with the different datasets, models, etc.
+
+### Train on Pascal VOC
+To train YOLO on VOC, first retrieve all the VOC data for 2007 and 2012 from the following links (use the following commands to download them onto you machine, whether that is a local machine or Palmetto):
+
+```
+curl -O http://pjreddie.com/media/files/VOCtrainval_11-May-2012.tar
+curl -O http://pjreddie.com/media/files/VOCtrainval_06-Nov-2007.tar
+curl -O http://pjreddie.com/media/files/VOCtest_06-Nov-2007.tar
+tar xf VOCtrainval_11-May-2012.tar
+tar xf VOCtrainval_06-Nov-2007.tar
+tar xf VOCtest_06-Nov-2007.tar
+```
+
+After download all these and untar-ing them, you will now have a `VOCdevkit` subdirectory with all of the training data located inside of it.
+
+Next we need to generate the label files needed to train Darknet which is in the form of a `.txt` file corresponding to each image with a line for each of the objects in the image.  The label file format is as follows:
+
+```
+<object-class> <x> <y> <width> <height>
+```
+
+Where `x`, `y`, `width`, and `height` are relative to the image's width and height.  You can easily generate these labels by running the file `voc_label.py which is provided in the Darknet repository 
