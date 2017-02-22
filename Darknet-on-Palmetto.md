@@ -280,3 +280,13 @@ filters=75
 [region]
 classes=10
 ``` 
+2. Create a label file `bmw.names` with each line containing one of the classes
+3. Create a data file `bmw.data` containing information about the training/val images, etc.
+```
+classes = 10
+train   = train.txt
+valid   = val.txt
+names   = bmw.names
+backup  = backup/
+```
+4. Make sure all `.jpg` images are located in the directory where the train.txt/val.txt illustrate.
