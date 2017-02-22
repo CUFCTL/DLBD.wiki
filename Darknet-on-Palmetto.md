@@ -319,7 +319,7 @@ For this explanation, the dataset name will be named bmw and all example files e
   data/bmw/img3.jpg
   ```
 
-7. If not already downloaded, download pretrained weights from [Darknet_448](curl -O http://pjreddie.com/media/files/darknet19_448.conv.23)
+7. If not already downloaded, download pretrained weights from [Darknet_448](http://pjreddie.com/media/files/darknet19_448.conv.23)
 
 8. Begin training by invoking the following command with all the files just created:
    
