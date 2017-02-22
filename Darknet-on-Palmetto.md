@@ -271,24 +271,28 @@ Note this assumes you have 4 GPUs.  If you only have 2, simply use `-gpus 0,1` f
 For this explanation, the dataset name will be named bmw and all example files explained below will be set accordingly.  Appropriate changes to file name will be necessary.  To train a YOLO network on a custom dataset, the following steps must be accomplished.
 
 1. Create a model file `yolo-bmw.cfg` containing the network architecture with the same contents as in `yolo-voc.cfg` (or any other model as a starting point).
-   * change `classes=20` near the bottom of the model file to your number of classes
-   * change `filters=125` to `filters=(classes + coords + 1)*num` where coords, num, and classes are defined in the model file already (right below)
 
-For example, for 10 objects, the changed parameters in the model file should be
-   ```
-   [convolutional]
-   filters=75
+  * change `classes=20` near the bottom of the model file to your number of classes
+  * change `filters=125` to `filters=(classes + coords + 1)*num` where coords, num, and classes are defined in the model file already (right below)
 
-   [region]
-   classes=10
-   ``` 
+  For example, for 10 objects, the changed parameters in the model file should be
+  ```
+  [convolutional]
+  filters=75
+
+  [region]
+  classes=10
+  ``` 
+
 2. Create a label file `bmw.names` with each line containing one of the classes
 3. Create a data file `bmw.data` containing information about the training/val images, etc.
-   ```
-   classes = 10
-   train   = train.txt
-   valid   = val.txt
-   names   = bmw.names
-   backup  = backup/
-   ```
+   
+  ```
+  classes = 10
+  train   = train.txt
+  valid   = val.txt
+  names   = bmw.names
+  backup  = backup/
+  ```
+
 4. Make sure all `.jpg` images are located in the directory where the train.txt/val.txt illustrate.
