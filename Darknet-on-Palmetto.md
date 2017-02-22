@@ -296,3 +296,35 @@ For this explanation, the dataset name will be named bmw and all example files e
   ```
 
 4. Make sure all `.jpg` images are located in the directory where the train.txt/val.txt illustrate.
+5. Create `.txt` files for each `.jpg` image in a corresponding directory and place object information in the file.  If the image directory is called `images-bmw` the corresponding label directory should be called `labels-bmw` so the images can be matched with the correct labels.  Each label file should contain `<object-class> <x> <y> <width> <height>`
+
+  Where:
+  * `<object-class>` - integer number of object from `0` to `(classes-1)`
+  * `<x> <y> <width> <height>` - float values relative to width/height of image
+  * example: `<x> = <absolute_x> / <image_width>` or `<height> = <absolute_height> / <image_height>`
+  * NOTE: `<x> <y>` are the center of the detection box (not the top-left corner)
+
+  An example of a label file for an image that contains 2 instance of object 0 and 1 instance of object 1 is:
+  ```
+  0 0.716797 0.395833 0.216406 0.147222
+  1 0.687109 0.379167 0.255469 0.158333
+  0 0.420312 0.395833 0.140625 0.166667
+  ```
+
+6. Create `train.txt` and `val.txt` with filenames for the images in the dataset, each on a new line.
+
+  ```
+  data/bmw/img1.jpg
+  data/bmw/img2.jpg
+  data/bmw/img3.jpg
+  ```
+
+7. If not already downloaded, download pretrained weights from [Darknet_448](curl -O http://pjreddie.com/media/files/darknet19_448.conv.23)
+
+8. Begin training by invoking the following command with all the files just created:
+   
+  ```
+  ./darknet detector train bmw.data yolo-bmw.cfg darknet19_448.conv.23
+  ```
+
+  After training is complete (or during training), resulting weights to be used for inference can be found in the `backup` directory.
