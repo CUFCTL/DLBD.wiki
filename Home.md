@@ -2,6 +2,7 @@ Welcome to the Deep Learning/Big Data wiki!
 
 1. <a href="#what">What is DLBD-CI?</a>
 1. <a href="#prelim">Preliminary Actions</a>
+1. <a href="#cispace">Creative Inquiry Data Space</a>
 1. <a href="#professional">Professional Development</a>
 1. <a href="#activities">Student Involvement</a>
 1. <a href="#related">Related Research</a>
@@ -22,6 +23,9 @@ Deep Learning is currently a very popular paradigm of machine learning research 
   * Deep learning lectures are widely available on Youtube.  Exceptional talks are available from the following: Yoshua Bengio, Andrew Ng, etc.
 
 3. If you have never used Git, or need a small refresher, you can read through the material provided in [[Github Introduction]]
+
+<a name="cispace" />
+## Creative Inquiry Data Space
 
 <a name="professional" />
 ## Professional Development
