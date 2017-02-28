@@ -41,7 +41,6 @@ scp <path-to-file> dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-usernam
 # FCTL Machine to Local
 scp dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/<cu-username>/<path-to-file> <destination-directory>
 
-# Use these commands to copy files between your palmetto and the lab machine
 # Palmetto to FCTL Machine
 scp <cu-username>@user.palmetto.clemson.edu:<path-to-file> dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<destination-directory>
 # FCTL Machine to Palmetto
