@@ -53,6 +53,6 @@ bmw-barcode-detection
 
 The images have been generated and split into a training and validation set (necessary for training a network correctly).  However, the script provided generates all of the labels for each image in a format know as KITTI format.  This format contains alot of parameters which are not needed for YOLO training including: occlusion, truncation, alpha, etc.  Also, KITTI format gives bounding box coordinates in the format `[x1, y1, x2, y2]` where these are the top left and bottom right corners of the box.  YOLO format requires `[x, y, width, height]` where `x` and `y` the center coordinates of the bounding box, and all fields are normalized (between 0.0 and 1.0).  This necessary change to the labels can be done by using the script provided in the CUFCTL/DLBD repo (`convert-kitti-to-yolo.py`).
 
-Once the labels have been converted into YOLO format, you are ready to then follow the tutorial for training your own network which can be found at [[Darknet on Palmetto]#training].
+Once the labels have been converted into YOLO format, you are ready to then follow the tutorial for training your own network which can be found at [[Darknet on Palmetto#training]].
 
 Please feel free to post or private message on Slack (to Eddie or Jesse) if you have any questions/comments.
