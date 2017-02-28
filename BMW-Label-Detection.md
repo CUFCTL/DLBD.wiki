@@ -39,7 +39,7 @@ You are free to choose whichever backgrounds you would like for creating your da
 
 <a name="training" />
 ## Training a YOLO network with the BMW dataset
-Once you have created your dataset (including image manipulations) with backgrounds, you can begin the training process.  The script provided with the downloaded labels should have provided a means to creating your dataset with labels for each image already generated.  Therefore after using the GenerateData.py python script, your directories should look as follows (note: directory name may not be exactly `bmw-barcode-detection`:
+Once you have created your dataset (including image manipulations) with backgrounds, you can begin the training process.  The script provided with the downloaded labels should have provided a means to creating your dataset with labels for each image already generated.  Therefore after using the GenerateData.py python script, your directories should be structured as follows (note: directory name may not be exactly `bmw-barcode-detection`:
 
 ```
 bmw-barcode-detection
@@ -50,5 +50,9 @@ bmw-barcode-detection
       |-----images
       |-----labels
 ```
+
+The images have been generated and split into a training and validation set (necessary for training a network correctly).  However, the script provided generates all of the labels for each image in a format know as KITTI format.  This format contains alot of parameters which are not needed for YOLO training including: occlusion, truncation, alpha, etc.  Also, KITTI format gives bounding box coordinates in the format `[x1, y1, x2, y2]` where these are the top left and bottom right corners of the box.  YOLO format requires `[x, y, width, height]` where `x` and `y` the center coordinates of the bounding box, and all fields are normalized (between 0.0 and 1.0).  This necessary change to the labels can be done by using the script provided in the CUFCTL/DLBD repo (`convert-kitti-to-yolo.py`).
+
+Once the labels have been converted into YOLO format, you are ready to then follow the tutorial for training your own network which can be found at [Darknet-on-Palmetto#training][Training YOLO with Custom Data].
 
 Please feel free to post or private message on Slack (to Eddie or Jesse) if you have any questions/comments.
