@@ -2,6 +2,11 @@
 
 This Wiki page gives information about the BMW label dataset including how to download the dataset, what is provided in that download as well as some of the things that should be done with the dataset.
 
+  * <a href="#download">Download Dataset</a>
+  * <a href="#augmentation">Data Augmentation Tasks</a>
+  * <a href="#training">Training BMW Labels</a>
+
+<a name="download" />
 ## Downloading the dataset to your local machine
 This data was provided by BMW with the caveat that we do not distribute the data.  With that said, once you download the data, keep it on your local machine or on your Palmetto user account (don't post anywhere or make it available for anyone else to gain access, i.e. Github, etc.).  There are 2 ways to download the dataset (NOTE: this URL will only work if you are on the Clemson network, so it is necessary to either be on campus or use a VPN to retrieve the data):
   * If you are on your local machine simply <a href="http://130.127.248.47/BMW_Labels.zip">Download BMW Labels</a>
@@ -12,6 +17,7 @@ curl -O http://130.127.248.47/BMW_Labels.zip
 
 You will be required to enter a password once you have downloaded the dataset, which will be provided on a different channel (you will receive the password on the CUFCTLDLBD Slack Group).
 
+<a name="augmentation" />
 ## Task for dataset augmentation/manipulation
 Provided with the dataset is a python script which will aide you in completing the task for data augmentation and manipulation.  The comments present in this file show where adding and modifying code is necessary to create the dataset.  However, before modifying this file, it may be necessary to simply test out some image processing techniques on the images.
 
