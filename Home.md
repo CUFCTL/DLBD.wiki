@@ -26,6 +26,23 @@ Deep Learning is currently a very popular paradigm of machine learning research 
 
 <a name="cispace" />
 ## Creative Inquiry Data Space
+A large data drive is present on an ECEFTL lab machine with space allocated for Creative Inquiry use.  This data drive is for use with code, datasets, resulting images, and any other relevant information that needs to be stored in a permanent location.  Each CI member will be given access to this data partition and will be given a directory solely dedicated for their own storage.  This should be where all data should be placed that needs to be stored long term or shared with the CI leaders, etc.  \textbf{DO NOT} go into other user's directories and remove or create any data.  Only manipulate the data that is in your directory.
+
+The directories are created with a user `dlbd` for which you will use when issuing commands like `scp` or `sftp` to copy data to/from your local machine to Palmetto to this machine.  The following commands will allow you to copy files to/from your local machine to palmetto, to the lab machine, and to/from palmetto and the lab machine.
+
+```
+# Use these commands to copy files between your local machine and palmetto
+scp <local-path-to-file> <cu-username>@user.palmetto.clemson.edu:<destination-directory>
+scp <su-username>@user.palemtto.clemson.edu:<path-to-file> <local-destination-directory>
+
+# Use these commands to copy files between your local machine and the lab machine
+scp <local-path-to-file> dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<destination-directory>
+scp dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/<cu-username>/<path-to-file> <local-destination-directory>
+
+# Use these commands to copy files between your palmetto and the lab machine
+scp <cu-username>@user.palmetto.clemson.edu:<path-to-file> dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<destination-directory>
+scp dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<path-to-file> <cu-username>@user.palmetto.clemson.edu:<destination-directory>
+```
 
 <a name="professional" />
 ## Professional Development
