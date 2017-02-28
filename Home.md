@@ -31,16 +31,20 @@ A large data drive is present on an ECEFTL lab machine with space allocated for 
 The directories are created with a user `dlbd` for which you will use when issuing commands like `scp` or `sftp` to copy data to/from your local machine to Palmetto to this machine.  The following commands will allow you to copy files to/from your local machine to palmetto, to the lab machine, and to/from palmetto and the lab machine.
 
 ```
-# Use these commands to copy files between your local machine and palmetto
-scp <local-path-to-file> <cu-username>@user.palmetto.clemson.edu:<destination-directory>
-scp <su-username>@user.palemtto.clemson.edu:<path-to-file> <local-destination-directory>
+# Local to Palmetto
+scp <path-to-file> <cu-username>@user.palmetto.clemson.edu:<destination-directory>
+# Palmetto to Local
+scp <cu-username>@user.palemtto.clemson.edu:<path-to-file> <destination-directory>
 
-# Use these commands to copy files between your local machine and the lab machine
-scp <local-path-to-file> dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<destination-directory>
-scp dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/<cu-username>/<path-to-file> <local-destination-directory>
+# Local to FCTL Machine
+scp <path-to-file> dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<destination-directory>
+# FCTL Machine to Local
+scp dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/<cu-username>/<path-to-file> <destination-directory>
 
 # Use these commands to copy files between your palmetto and the lab machine
+# Palmetto to FCTL Machine
 scp <cu-username>@user.palmetto.clemson.edu:<path-to-file> dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<destination-directory>
+# FCTL Machine to Palmetto
 scp dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<path-to-file> <cu-username>@user.palmetto.clemson.edu:<destination-directory>
 ```
 
