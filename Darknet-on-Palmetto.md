@@ -21,6 +21,7 @@ Apply a single neural network to the full image which divides the image into reg
 # Module Setup
 If you have already installed Darknet in your home directory, you may simply need to gain access to a GPGPU node and load the correct modules to get started with using it.  Below is the command to add all the appropriate modules the Darknet was built with.
 If you have not yet installed Darknet, continue to <a href="#installation">Installation</a>.
+If you are having trouble using the -X flag, it is simply for image piping, so you can remove the -X and the `qsub` command should execute correctly.
 
 ```
 # Request a K20 Node
