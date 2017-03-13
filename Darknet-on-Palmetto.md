@@ -211,9 +211,9 @@ You can train YOLO from scratch if you would like to experiment with the differe
 To train YOLO on VOC, first retrieve all the VOC data for 2007 and 2012 from the following links (use the following commands to download them onto you machine, whether that is a local machine or Palmetto):
 
 ```
-curl -O http://pjreddie.com/media/files/VOCtrainval_11-May-2012.tar
-curl -O http://pjreddie.com/media/files/VOCtrainval_06-Nov-2007.tar
-curl -O http://pjreddie.com/media/files/VOCtest_06-Nov-2007.tar
+wget http://pjreddie.com/media/files/VOCtrainval_11-May-2012.tar
+wget http://pjreddie.com/media/files/VOCtrainval_06-Nov-2007.tar
+wget http://pjreddie.com/media/files/VOCtest_06-Nov-2007.tar
 tar xf VOCtrainval_11-May-2012.tar
 tar xf VOCtrainval_06-Nov-2007.tar
 tar xf VOCtest_06-Nov-2007.tar
