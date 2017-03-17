@@ -1,4 +1,4 @@
-# BMW Label Detection (Dataset Augmentation)
+### BMW Label Detection (Dataset Augmentation)
 
 This Wiki page gives information about the BMW label dataset including how to download the dataset, what is provided in that download as well as some of the things that should be done with the dataset.
 
