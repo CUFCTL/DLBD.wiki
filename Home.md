@@ -8,6 +8,7 @@ Welcome to the Deep Learning/Big Data wiki!
 1. <a href="#related">Related Research</a>
 
 <a name="what" />
+
 ## What is DLBD-CI?
 
 Deep Learning is currently a very popular paradigm of machine learning research used for applications like image processing, natural language processing, and vehicle control (just to name a few).  Deep Learning has become so successful in recent years due in part to the availability of modern high-performance computing resources such as GPGPUs, but also because of the sudden influx of massive amounts of data for training huge neural networks.  The goal of this Creative Inquiry is to expose students to Deep Learning, gain an understanding of how networks operate, understand how network creation and performance is directly affected by the training set as well best practices for designing training sets to meet specific goals.  Students should expect exposure to high-performance computing hardware, cutting-edge machine learning software, and sensors used in dataset creation.
