@@ -63,4 +63,37 @@ During the semester, students involved in this CI will be exposed to deep learni
 <a name="related" />
 
 ## Related Research
-To be added.
+
+<!---
+## Related Research
+This creative inquiry will work along side a few graduate students that have done extensive
+work in the field of deep learning.  In particular, the research that has been done is 
+geared toward autonomous driving, however, other applications can and will be explored as
+an effect of the research conducted by this group.  The following are a few images illustrating
+the work that has been done in utilizing readily available datasets to train networks for 
+the very specific use case of autonomous driving.
+
+**Object Detection**:
+The following image illustrates a technique known as bounding box regression being performed
+utilizing a deep learning network.  The network first decides what type of objects are
+located in the frame and then locates and places a bounding box around them.
+
+![objDetect](https://github.com/CUFCTDLBD/Welcome/blob/master/images/objDetect.png)
+
+You can see that the network has been trained to not only locate vehicles, but pedestrians
+as well.  With a much more diverse dataset, the network could identify other object
+including stop lights, traffic signs, etc.  The positions of each of the objects is also
+given in a pixel-wise notation.  These values will be translated in the future (along with
+depth information) to give a 3D representation of the surroundings of the vehicle.
+
+**Segmentation**:
+A slightly different type of network was designed and is able to segment the image (color 
+the image) based on the objects that it sees.  This network has not been perfected as much
+as the object detection, but here are some preliminary results, just to illustrate the motion
+of the research.
+
+![segDetect](https://github.com/CUFCTDLBD/Welcome/blob/master/images/segDetect.png)
+
+Notice that the car is colored a different color than the trees which are all colored
+differently than the roadway and the pedestrians in the frame.
+--->
