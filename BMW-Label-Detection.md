@@ -19,6 +19,7 @@ curl -O http://130.127.248.47/BMW_Labels.zip
 You will be required to enter a password once you have downloaded the dataset, which will be provided on a different channel (you will receive the password on the CUFCTLDLBD Slack Group).
 
 <a name="augmentation" />
+
 ## Task for dataset augmentation/manipulation
 Provided with the dataset is a python script which will aide you in completing the task for data augmentation and manipulation.  The comments present in this file show where adding and modifying code is necessary to create the dataset.  However, before modifying this file, it may be necessary to simply test out some image processing techniques on the images.
 
@@ -39,6 +40,7 @@ As stated before, the comments in the file should help you read the code and mak
 You are free to choose whichever backgrounds you would like for creating your dataset.  This may be handpicking backgrounds that you think mimic the warehouse or downloading a dataset (similar to what we already have shown) and using those images as the backgrounds.
 
 <a name="training" />
+
 ## Training a YOLO network with the BMW dataset
 Once you have created your dataset (including image manipulations) with backgrounds, you can begin the training process.  The script provided with the downloaded labels should have provided a means to creating your dataset with labels for each image already generated.  Therefore after using the GenerateData.py python script, your directories should be structured as follows (note: directory name may not be exactly `bmw-barcode-detection`:
 
