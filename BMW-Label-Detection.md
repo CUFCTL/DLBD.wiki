@@ -7,6 +7,7 @@ This Wiki page gives information about the BMW label dataset including how to do
   * <a href="#training">Training BMW Labels</a>
 
 <a name="download" />
+
 ## Downloading the dataset
 This data was provided by BMW with the caveat that we do not distribute the data.  With that said, once you download the data, keep it on your local machine or on your Palmetto user account (don't post anywhere or make it available for anyone else to gain access, i.e. Github, etc.).  There are 2 ways to download the dataset (NOTE: this URL will only work if you are on the Clemson network, so it is necessary to either be on campus or use a VPN to retrieve the data):
   * If you are on your local machine simply <a href="http://130.127.248.47/BMW_Labels.zip">Download BMW Labels</a>
