@@ -18,6 +18,8 @@ curl -O http://130.127.248.47/BMW_Labels.zip
 
 You will be required to enter a password once you have downloaded the dataset, which will be provided on a different channel (you will receive the password on the CUFCTLDLBD Slack Group).
 
+As you are training your network and would like to test the accuracy on some other data, you are more than welcome to create your own supplemental dataset or you can simply use this <a href="http://130.127.248.49/BMW_Test_Set.zip">Download BMW Test Set</a>
+
 <a name="augmentation" />
 
 ## Task for dataset augmentation/manipulation
