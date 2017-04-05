@@ -20,6 +20,12 @@ You will be required to enter a password once you have downloaded the dataset, w
 
 As you are training your network and would like to test the accuracy on some other data, you are more than welcome to create your own supplemental dataset or you can simply use this <a href="http://130.127.248.49/test.zip">Download BMW Test Set</a>
 
+Once you have the test set, you will need a text file to work with the 'recall' function.  To generate that simply use the following command from inside the test/images directory:
+
+```
+ls -d -1 $PWD/*.* > bmw.test
+```
+
 <a name="augmentation" />
 
 ## Task for dataset augmentation/manipulation
