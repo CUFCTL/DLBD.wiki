@@ -3,7 +3,7 @@ Below you will find instructions on how to install Darknet and set all dependenc
   * <a href="#explanation">What is Darknet</a>
   * <a href="#module-add">Module Setup on Palmetto</a>
   * <a href="#installation">Installation of Darknet on Palmetto</a>
-  * <a href="#inference">Testing Darknet</a>
+  * <a href="#inference">Testing Darknet/Inference</a>
   * <a href="#training">Training Darknet</a>
 
 <a name="explanation" />
@@ -99,7 +99,7 @@ endif
 ## Building Darknet
 After loading all appropriate modules (this will need to be done every time you log onto Palmetto), cloning the repository and editing the Makefile, the software can then be compiled.  Simply type `make` in the directory with the Makefile.  This process may take a few minutes since we are building with support for OpenCV, CUDA, and cuDNN.
 
-<a name="testing" />
+<a name="inference" />
 
 # Testing and Execution of Darknet
 Once you have successfully created you environment on a GPGPU node with the correct modules you can test your installation by issuing the following command from the Darknet home directory:
@@ -122,7 +122,7 @@ cd /home/${USER}/darknet/weights
 wget http://pjreddie.com/media/files/yolo.weights
 ```
 
-With the weights file downloaded (and model file already available in `cfg` directory), can we now run a few tests and make sure that it works correctly.  To use the pretrained network to run a simple object detection, use the following command:
+With the weights file downloaded (and model file already available in `cfg` directory), can we now run a few tests and make sure that it works correctly.  To use the pre-trained network to run a simple object detection, use the following command:
 
 ```
 # Change to the darknet directory
@@ -152,16 +152,17 @@ dog: 56%
 
 ![](http://pjreddie.com/media/image/Screen_Shot_2016-11-17_at_11.14.54_AM.png)
 
-Darknet prints objects which are detected, the confidence in those objects and then how long it takes to make the predictions for each object.  Since we compiled with OpenCV (and assuming you have started your Palmetto session with the -X flag for display), you will see an image displayed with the original image and the detections.  It also saves the result in `predictions.png` which is the output if you don't compile Darknet with OpenCV as well.  You can copy the `predictions.png` using FileZilla (or equivalent) to your machine to view the detections.  On the K40 nodes you should get about 0.05 seconds for inference time (prediction time).
+Darknet prints objects which are detected, the confidence in those objects, and how long it takes to make the predictions for each object.  Since we compiled with OpenCV (and assuming you have started your Palmetto session with the -X flag for display), you will see an image displayed with the original image and the detections.  It also saves the result in `predictions.png` which is the output if you don't compile Darknet with OpenCV as well.  You can copy the `predictions.png` using FileZilla (or equivalent) to your machine to view the detections.  On the K40 nodes you should get about 0.05 seconds for inference time (prediction time).
 
 Included with the repo are a few more images that you can try with this model including `data/eagle.jpg`, `data/dog.jpg`, `data/person.jpg`, and `data/horses.jpg`.
 
 ### Change Detection Threshold
-By default, YOLO displays objects detected at a confidence of .25 or higher.  If some objects are not getting detected in your images, you can pass the `-thresh <val>` flag to the `detector` command to display more bounding boxes.  This may allow for more objects to get picked up but will also draw boxes that are false positives.  For example, if the threshold is set to 0:
+By default, YOLO displays objects detected at a confidence of .25 or higher.  If some objects are not getting detected in your images, you can pass the `-thresh <val>` flag to the `detector` command to display more bounding boxes (<val> is normalized between 0.0 and 1.0).  This may allow for more objects to get picked up but will also draw boxes that are false positives.  For example, if the threshold is set to 0:
 
 ```
 ./darknet detector test cfg/coco.data cfg/yolo.cfg weights/yolo.weights data/dog.jpg -thresh 0
 ```
+
 With the threshold set to 0, every bounding box that is generated (even with a probability of 0) is displayed and looks as follows:
 
 ![](http://pjreddie.com/media/image/Screen_Shot_2016-11-17_at_12.03.22_PM.png)
@@ -191,6 +192,7 @@ cd /home/${USER}/darknet
 ```
 
 <a name="training" />
+
 # Training YOLO
 You can train YOLO from scratch if you would like to experiment with the different datasets, models, etc.
 
