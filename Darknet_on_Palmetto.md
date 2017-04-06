@@ -6,6 +6,7 @@ Below you will find instructions on how to install Darknet and set all dependenc
   * <a href="#inference">Testing Darknet/Inference</a>
   * <a href="#training">Training Darknet</a>
   * <a href="#training-custom">Training Darknet on Custom Dataset</a>
+  * <a href="#testing-custom">Testing Custom Weights</a>
 
 <a name="explanation" />
 
@@ -316,7 +317,7 @@ For this explanation, the dataset name will be named `bmw` and all example files
 
 5. If not already downloaded, download pretrained weights from [Darknet_448](http://pjreddie.com/media/files/darknet19_448.conv.23)
 
-8. Begin training by invoking the following command with all the files just created:
+6. Begin training by invoking the following command with all the files just created:
    
     ```
     ./darknet detector train data/bmw.data cfg/yolo-bmw.cfg weights/darknet19_448.conv.23
@@ -325,3 +326,12 @@ For this explanation, the dataset name will be named `bmw` and all example files
     It may also be helpful to use the [train-darknet.pbs](https://github.com/CUFCTL/DLBD/blob/master/scripts/train-darknet.pbs) script to run on a non-interactive node.  This allows you to train without making sure the session doesn't get killed.  Make sure to change the `.pbs` script to reflect the paths to each of your files you create.
 
   After training is complete (or during training), resulting weights to be used for inference can be found in the `backup/` directory.
+
+<a name="testing-custom" />
+
+### Testing Custom Weights
+Once you have trained your own set of weights, you can now easily test your network to see how well it did.  Simply use the files that you generated for training with the files generated during training to test.  An example is show below:
+
+```
+./darknet detector test data/bmw.data cfg/yolo-bmw.cfg backup/yolo-bmw_final.weights <path-to-test-image.jpg>
+```
