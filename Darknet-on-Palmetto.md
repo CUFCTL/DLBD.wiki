@@ -46,10 +46,10 @@ After obtaining a node and making sure the appropriate modules are loaded you ar
 # Installation of Darknet on Palmetto
 Before trying to install Darknet on Palmetto, make sure to go through the short tutorial on accessing Palmetto which can be found at [[Palmetto Cluster]].  After reading this short documentation you are ready to install.
 
-First make sure to obtain a node on Palmetto with a GPGPU and load all modules as explained in [Module Setup on Palemtto](#module-add).
+First make sure to obtain a node on Palmetto with a GPGPU and load all modules as explained in [Module Setup on Palmetto](#module-add).
 
 ## Setup Darknet
-First clone the Darknet git repository.
+Clone the Darknet git repository.
 ```
 git clone https://github.com/pjreddie/darknet.git
 ```
@@ -59,7 +59,7 @@ Next, `cd` into the newly created directory:
 cd darknet
 ```
 
-Now we need to edit the Makefile so that the compilation is performed with OpenCV, CUDA, and cuDNN.  Use your favorite text editor (hopefully vim) to open the Makefile and make the following changes.
+Now we need to edit the Makefile so that the compilation is performed with OpenCV, CUDA, and cuDNN.  Use your favorite text editor (hopefully vim) to open the Makefile and make the following changes.  You can simply replace the lines in the Makefile with those below.
 
 Set GPU, CUDNN, and OPENCV flags to 1
 ```
@@ -71,11 +71,7 @@ DEBUG=0
 
 Add compute architecture for newest architecture
 ```
-ARCH=	-gencode arch=compute_30,code=sm_30 \
-		-gencode arch=compute_35,code=sm_35 \
-		-gencode arch=compute_50,code=compute_50 \
-		-gencode arch=compute_52,code=compute_52 \
-		-gencode arch=compute_61,code=compute_61
+ARCH=	-gencode arch=compute_35,code=sm_35
 ```
 
 Set paths to palmetto installations of OpenCV, CUDA, and cuDNN
@@ -101,9 +97,10 @@ endif
 ```
 
 ## Building Darknet
-After loading all appropriate modules (this will need to be done every time you log onto Palmetto, cloning the repository and editing the Makefile, the software can then be compiled.  Simply type `make` in the directory with the Makefile.  This process may take a few minutes since we are building with support for OpenCV, CUDA, and cuDNN.
+After loading all appropriate modules (this will need to be done every time you log onto Palmetto), cloning the repository and editing the Makefile, the software can then be compiled.  Simply type `make` in the directory with the Makefile.  This process may take a few minutes since we are building with support for OpenCV, CUDA, and cuDNN.
 
 <a name="testing" />
+
 # Testing and Execution of Darknet
 Once you have successfully created you environment on a GPGPU node with the correct modules you can test your installation by issuing the following command from the Darknet home directory:
 
