@@ -340,3 +340,20 @@ Once you have trained your own set of weights, you can now easily test your netw
 <a name="evaluation" />
 
 ### Evaluation of Trained Networks
+Once you have trained a network, it is necessary to evaluate its performance.  The set of evaluation metrics that we will use include (but are not limited to) IoU, recall, and precision.
+
+
+
+To evaluate a set of trained weights for recall and IoU, we will first need a list of validation images.  This should have been created by `convert-kitti-to-yolo.py` and is called `val.txt` inside your dataset directory.  Simply copy the full path to this file and then open `src/detector.c` in an editor.  In the `validate_detector_recall` function there is a line that appears as follows:
+
+```
+list *plist = get_paths("data/voc.2007.test");
+```
+
+Simply change this to the full path to your list of validation image (`val.txt`).
+
+```
+list *plist = get_paths("data/voc.2007.test");
+```
+
+Since we have made changes to the code, we must now build it again (don't worry it will only build the file you changed).  Simply type `make` in the top-level Darknet directory with the Makefile in it.
