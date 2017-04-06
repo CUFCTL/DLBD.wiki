@@ -39,7 +39,7 @@ module add opencv/2.4.9 ffmpeg/2.4
 module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
 ```
 
-After obtaining a node and making sure the appropriate modules are loaded you are ready to proceed.  If you have not yet 'installed' Darknet, continue to <a href=#installation">Installation</a>.  If you have already installed Darknet, continue to either <a href=#training">Training</a> or <a href=#inference">Inference</a>.
+After obtaining a node and making sure the appropriate modules are loaded you are ready to proceed.  If you have not yet 'installed' Darknet, continue to [Installation](#installation).  If you have already installed Darknet, continue to either <a href=#training">Training</a> or <a href=#inference">Inference</a>.
 
 <a name="installation" />
 
