@@ -358,7 +358,7 @@ Simply change this to the full path to your list of validation image (`val.txt`)
 list *plist = get_paths("/data/bmw/val.txt");
 ```
 
-Another option is to use the <a href="http://130.127.248.49/test.zip">BMW Test Set</a> for evaluation.  Simply unzip the file and inside the test/images/ directory, execute the following command:
+Another option is to use the <a href="http://130.127.248.49/test.zip">BMW Test Set</a> for evaluation.  Simply unzip the file and inside the `test/images/` directory, execute the following command:
 
 ```
 ls -d -1 $PWD/*.* > bmw.test
