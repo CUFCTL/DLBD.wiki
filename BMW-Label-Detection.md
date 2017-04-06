@@ -21,12 +21,6 @@ This data was provided by BMW with the caveat that we do not distribute the data
 
 You will be required to enter a password once you have downloaded the dataset, which will be provided on a different channel (you will receive the password on the CUFCTLDLBD Slack Group).  The BMW_Labels should be used to develop your training set.  After training is complete, the `test` set can be used to determine how well your network performs.
 
-Once you have the test set, you will need a text file to work with the 'recall' function.  To generate that simply use the following command from inside the test/images directory:
-
-```
-ls -d -1 $PWD/*.* > bmw.test
-```
-
 <a name="augmentation" />
 
 ## Task for dataset augmentation/manipulation
