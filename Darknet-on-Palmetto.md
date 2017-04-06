@@ -355,7 +355,7 @@ list *plist = get_paths("data/voc.2007.test");
 Simply change this to the full path to your list of validation image (`val.txt`).
 
 ```
-list *plist = get_paths("data/voc.2007.test");
+list *plist = get_paths("/data/bmw/val.txt");
 ```
 
 Since we have made changes to the code, we must now build it again (don't worry it will only build the file you changed).  Simply type `make` in the top-level Darknet directory with the Makefile in it.
