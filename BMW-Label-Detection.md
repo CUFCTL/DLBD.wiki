@@ -11,13 +11,13 @@ This data was provided by BMW with the caveat that we do not distribute the data
   * Downloadable link <a href="http://130.127.248.47/BMW_Labels.zip">Download BMW Dataset</a>,<a href="http://130.127.248.49/test.zip">Download BMW Test Set</a>
   * Use wget to download dataset (This is good for downloading directly to Palmetto):
     * Download BMW Dataset
-    ```
-    wget http://130.127.248.47/BMW_Labels.zip
-    ```
+      ```
+      wget http://130.127.248.47/BMW_Labels.zip
+      ```
     * Download BMW Test Set
-    ```
-    wget http://130.127.248.49/test.zip
-    ```
+      ```
+      wget http://130.127.248.49/test.zip
+      ```
 
 You will be required to enter a password once you have downloaded the dataset, which will be provided on a different channel (you will receive the password on the CUFCTLDLBD Slack Group).
 
