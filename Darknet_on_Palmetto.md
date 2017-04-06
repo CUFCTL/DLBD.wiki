@@ -279,15 +279,15 @@ For this explanation, the dataset name will be named `bmw` and all example files
     classes=10
     ``` 
 
-2. Create a label file `bmw.names` with each line containing one of the classes
+2. Create a label file `bmw.names` with each line containing one of the classes.  This is the same file that was created when using the `convert-kitti-to-yolo.py` script before.
 3. Create a data file `bmw.data` containing information about the training/val images, etc.
    
   ```
-  classes = 10
-  train   = train.txt
-  valid   = val.txt
-  names   = bmw.names
-  backup  = backup/
+  classes = 10        # Change this to the number of classes in your dataset
+  train   = train.txt # Change this to the path of train.txt (created by `convert-kitti-to-yolo.py`)
+  valid   = val.txt   # Change this to the path of val.txt (created by `convert-kitti-to-yolo.py`)
+  names   = bmw.names # Change this to the path of the file created in (2) (i.e. data/bmw.names)
+  backup  = backup/   # Directory where all intermediate weights generated during training are stored
   ```
 
 4. Make sure all `.jpg` images are located in the directory where the train.txt/val.txt illustrate.
