@@ -69,7 +69,7 @@ python convert-kitti-to-yolo.py <dataset-directory> <label-file>
 ```
 where `dataset-directory` is the top-level directory containing train and val split directories and `label-file` is a text file containing a list of all classes (so for the BMW Label datasets, the text file will simply contain 1 line which says `Label`)
 
-Once the labels have been converted into YOLO format (directory structure below), you are ready to follow the tutorial for training a network on your data.  The tutorial can be found at [Darknet on Palmetto (Custom Classes)](Darknet on Palmetto#training-custom).
+Once the labels have been converted into YOLO format (directory structure below), you are ready to follow the tutorial for training a network on your data.  The tutorial can be found at [[Darknet on Palmetto (Custom Classes)|Darknet on Palmetto#training-custom)]].
 
 ```
 bmw-barcode-detection
