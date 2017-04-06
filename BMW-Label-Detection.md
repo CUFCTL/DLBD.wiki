@@ -41,7 +41,7 @@ For this task you can simply take a few images from the dataset provided and per
 
 Once you have some image processing techniques ready that you feel warrant creation of the entire dataset, you can move on to modifying the provided script.  You can modify it in a way to incorporate your chosen image processing techniques as well as make other modifications that will make your dataset unique.
 
-As stated before, the comments in the file should help you read the code and make out the general idea of what is going on as well as lead you to the correct places for you to add code.  A few of the things that you should add to the script for dataset generation include:
+As stated before, the comments in the file should help you read the code and decipher what is going on as well as lead you to the correct places for you add code.  A few of the things that you should add to the script for dataset generation include:
   * Background selections
   * Label manipulations
   * Other ways to modify the label/entire image for testing object detection networks
