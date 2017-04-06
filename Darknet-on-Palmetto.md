@@ -369,5 +369,5 @@ Once you have rebuilt darknet, you can now evaluate the performance using the re
 This goes through each image in the validation directory and calculates IoU and recall.  The final line of the execution should appear as follows (giving you the final recall and IoU for the validation set):
 
 ```
-1124  1990  2306	RPs/Img: 94.14	**IOU: 68.97%**	**Recall:86.30%**
+1124  1990  2306  RPs/Img: 94.14  IOU: 68.97%  Recall:86.30%
 ```
