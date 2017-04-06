@@ -39,30 +39,14 @@ module add opencv/2.4.9 ffmpeg/2.4
 module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
 ```
 
-After obtaining a node and making sure the appropriate modules are loaded you are ready to proceed.  If you have not yet 'installed' Darknet, continue to [Installation](#installation).  If you have already installed Darknet, continue to either <a href=#training">Training</a> or <a href=#inference">Inference</a>.
+After obtaining a node and making sure the appropriate modules are loaded you are ready to proceed.  If you have not yet 'installed' Darknet, continue to [Installation](#installation).  If you have already installed Darknet, continue to either [Training](#training) or [Inference](#inference).
 
 <a name="installation" />
 
 # Installation of Darknet on Palmetto
 Before trying to install Darknet on Palmetto, make sure to go through the short tutorial on accessing Palmetto which can be found at [[Palmetto Cluster]].  After reading this short documentation you are ready to install.
 
-First, a node with a GPU is required to compile Darknet correctly.  Use the following command to create an interactive job on a node with a GPGPU:
-
-```
-# Request a K20 Node
-qsub -X -I -v cores=8 -l select=1:ncpus=8:mem=10gb:ngpus=1:gpu_model=k20,walltime=6:00:00
-# Request a K40 Node
-qsub -X -I -v cores=8 -l select=1:ncpus=8:mem=10gb:ngpus=1:gpu_model=k40,walltime=6:00:00
-```
-
-Now you will need to add the appropriate modules for dependencies of Darknet.
-NOTE: OpenCV and CUDa are optional; however, the framework runs much more efficiently with them installed.
-```
-module purge
-module add gcc/4.8.1 anaconda/4.2.0
-module add opencv/2.4.9 ffmpeg/2.4
-module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
-```
+First make sure to obtain a node on Palmetto with a GPGPU and load all modules as explained in [Module Setup on Palemtto](#module-add).
 
 ## Setup Darknet
 First clone the Darknet git repository.
