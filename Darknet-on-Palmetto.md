@@ -358,6 +358,14 @@ Simply change this to the full path to your list of validation image (`val.txt`)
 list *plist = get_paths("/data/bmw/val.txt");
 ```
 
+Another option is to use the <a href="http://130.127.248.49/test.zip">BMW Test Set</a> for evaluation.  Simply unzip the file and inside the test/images/ directory, execute the following command:
+
+```
+ls -d -1 $PWD/*.* > bmw.test
+```
+
+If you choose this test set, simply replace `data/voc.2007.test` with `<full-path>/bmw.test` above in `src/detector.c`.
+
 Since we have made changes to the code, we must now build it again (don't worry it will only build the file you changed).  Simply type `make` in the top-level Darknet directory with the Makefile in it.
 
 Once you have rebuilt darknet, you can now evaluate the performance using the recall and IoU metrics as follows:
