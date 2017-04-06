@@ -342,7 +342,7 @@ Once you have trained your own set of weights, you can now easily test your netw
 ### Evaluation of Trained Networks
 Once you have trained a network, it is necessary to evaluate its performance.  The set of evaluation metrics that we will use include (but are not limited to) IoU, recall, and precision.
 
-
+![](https://camo.githubusercontent.com/ffd00e8c7f54d4710edea3bb47e201c8bedab074/68747470733a2f2f6873746f2e6f72672f66696c65732f6361382f3836362f6437362f63613838363664373666623834303232383934306462663434326137663036612e6a7067)
 
 To evaluate a set of trained weights for recall and IoU, we will first need a list of validation images.  This should have been created by `convert-kitti-to-yolo.py` and is called `val.txt` inside your dataset directory.  Simply copy the full path to this file and then open `src/detector.c` in an editor.  In the `validate_detector_recall` function there is a line that appears as follows:
 
