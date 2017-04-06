@@ -7,6 +7,7 @@ Below you will find instructions on how to install Darknet and set all dependenc
   * <a href="#training">Training Darknet</a>
 
 <a name="explanation" />
+
 # What is Darknet?
 Darknet is an open source neural network framework written in C and CUDA.  It is easy to install and supports CPU and GPU computation.  Some of the important features of Darknet include YOLO (Real-time object detection), Nightmare, and RNNs.  For this creative inquiry, we will be focusing solely on the YOLO piece of the framework; however, if you have interest to explore the others, you are more than welcome to at [Darknet](http://pjreddie.com/darknet/).
 
