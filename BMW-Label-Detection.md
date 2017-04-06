@@ -51,7 +51,7 @@ You are free to choose whichever backgrounds you would like for creating your da
 <a name="training" />
 
 ## Training a YOLO network with the BMW dataset
-Once you have created your dataset (including image manipulations) with backgrounds, you can begin the training process.  The script provided with the downloaded labels should have provided a means to creating your dataset with labels for each image already generated.  Therefore after using the GenerateData.py python script, your directories should be structured as follows (note: directory name may not be exactly `bmw-barcode-detection`:
+Once you have created your dataset (including image manipulations) with backgrounds, you can begin the training process.  The script provided in this repo [generate-data.py](https://github.com/CUFCTL/DLBD/blob/master/scripts/generate-data.py) should provide an entire dataset with accompanying labels for each image.  It may be simpler (and faster) to execute [generate-data.pbs](https://github.com/CUFCTL/DLBD/blob/master/scripts/generate-data.pbs) instead of the python file directly as this does not need an interactive node.  If you choose to use the `.pbs` file, simply change the <path to generate-data.py script> line in the file and then run `qsub generate-data.pbs`.  This will execute on the next available node and does not need interaction from the user.  After executing the `generate-data.py` script, your directories should be structured as follows (note: directory name vary, but here is `bmw-barcode-detection`):
 
 ```
 bmw-barcode-detection
