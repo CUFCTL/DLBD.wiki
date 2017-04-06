@@ -1,7 +1,7 @@
 Below you will find instructions on how to install Darknet and set all dependencies and modules correctly for use on the Palmetto Cluster.
 
   * <a href="#explanation">What is Darknet</a>
-  * <a href="#module-add">Already installed Darknet on Palmetto</a>
+  * <a href="#module-add">Module Setup on Palmetto</a>
   * <a href="#installation">First time setup of Darknet on Palmetto</a>
   * <a href="#testing">Testing Darknet</a>
   * <a href="#training">Training Darknet</a>
@@ -19,10 +19,9 @@ Apply a single neural network to the full image which divides the image into reg
 ![](http://pjreddie.com/media/image/model2.png)
 
 <a name="module-add" />
-# Module Setup
-If you have already installed Darknet in your home directory, you may simply need to gain access to a GPGPU node and load the correct modules to get started with using it.  Below is the command to add all the appropriate modules the Darknet was built with.
-If you have not yet installed Darknet, continue to <a href="#installation">Installation</a>.
-If you are having trouble using the -X flag, it is simply for image piping, so you can remove the -X and the `qsub` command should execute correctly.
+
+# Module Setup on Palmetto
+No matter if you have installed Darknet on Palmetto in your home directory or have it installed already, you will need to make sure to perform all computations (compilations) on a node that is not the user node (i.e. `user001`) as well as add all necessary modules.  Below is a set of commands that will obtain a node on Palmetto with GPGPU for you to work on (for a total of 6 hours).  You can either request a K20 or a K40 node (keeping in mind that the K40 has more memory than the K20).
 
 ```
 # Request a K20 Node
@@ -30,12 +29,17 @@ qsub -X -I -v cores=8 -l select=1:ncpus=8:mem=10gb:ngpus=1:gpu_model=k20,walltim
 # Request a K40 Node
 qsub -X -I -v cores=8 -l select=1:ncpus=8:mem=10gb:ngpus=1:gpu_model=k40,walltime=6:00:00
 ```
+
+If you can not obtain a node due to an error that says `No display set`, simply remove the `-X` flag from the command above and try again.  Once you have obtained a node with a GPGPU, you will need to add the appropriate modules for Darknet to work properly.  These modules may be added to your `.bashrc` file so they are loaded each time.
+
 ```
 module purge
 module add gcc/4.8.1 anaconda/4.2.0
 module add opencv/2.4.9 ffmpeg/2.4
 module add cuda-toolkit/8.0.44 cuDNN/8.0v5.1
 ```
+
+After obtaining a node and making sure the appropriate modules are loaded you are ready to proceed.  If you have not yet 'installed' Darknet, continue to <a href=#installation">Installation</a>.  If you have already installed Darknet, continue to either <a href=#training">Training</a> or <a href=#inference">Inference</a>.
 
 <a name="installation" />
 # Installation (only needs to occur once)
