@@ -344,6 +344,8 @@ Once you have trained a network, it is necessary to evaluate its performance.  T
 
 ![](https://camo.githubusercontent.com/ffd00e8c7f54d4710edea3bb47e201c8bedab074/68747470733a2f2f6873746f2e6f72672f66696c65732f6361382f3836362f6437362f63613838363664373666623834303232383934306462663434326137663036612e6a7067)
 
+*Image courtesy of https://github.com/AlexeyAB/darknet*
+
 To evaluate a set of trained weights for recall and IoU, we will first need a list of validation images.  This should have been created by `convert-kitti-to-yolo.py` and is called `val.txt` inside your dataset directory.  Simply copy the full path to this file and then open `src/detector.c` in an editor.  In the `validate_detector_recall` function there is a line that appears as follows:
 
 ```
@@ -357,3 +359,15 @@ list *plist = get_paths("data/voc.2007.test");
 ```
 
 Since we have made changes to the code, we must now build it again (don't worry it will only build the file you changed).  Simply type `make` in the top-level Darknet directory with the Makefile in it.
+
+Once you have rebuilt darknet, you can now evaluate the performance using the recall and IoU metrics as follows:
+
+```
+./darknet detector recall data/bmw.data cfg/yolo-bmw.cfg backup/yolo-bmw_final.weights
+```
+
+This goes through each image in the validation directory and calculates IoU and recall.  The final line of the execution should appear as follows (giving you the final recall and IoU for the validation set):
+
+```
+1124  1990  2306	RPs/Img: 94.14	**IOU: 68.97%**	**Recall:86.30%**
+```
