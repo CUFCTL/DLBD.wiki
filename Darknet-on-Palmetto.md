@@ -5,6 +5,7 @@ Below you will find instructions on how to install Darknet and set all dependenc
   * <a href="#installation">Installation of Darknet on Palmetto</a>
   * <a href="#inference">Testing Darknet/Inference</a>
   * <a href="#training">Training Darknet</a>
+  * <a href="#training-custom">Training Darknet on Custom Dataset</a>
 
 <a name="explanation" />
 
@@ -21,7 +22,7 @@ Apply a single neural network to the full image which divides the image into reg
 <a name="module-add" />
 
 # Module Setup on Palmetto
-No matter if you have installed Darknet on Palmetto in your home directory or have it installed already, you will need to make sure to perform all computations (compilations) on a node that is not the user node (i.e. `user001`) as well as add all necessary modules.  Below is a set of commands that will obtain a node on Palmetto with GPGPU for you to work on (for a total of 6 hours).  You can either request a K20 or a K40 node (keeping in mind that the K40 has more memory than the K20).
+No matter if you have already installed Darknet on Palmetto in your home directory or have not yet installed it, you will need to make sure to perform all computations (compilations) on a node that is not the user node (i.e. `user001`) as well as add all necessary modules.  Below is a set of commands that will obtain a node on Palmetto with GPGPU for you to work on (for a total of 6 hours).  You can either request a K20 or a K40 node (keeping in mind that the K40 has more memory than the K20).
 
 ```
 # Request a K20 Node
@@ -256,6 +257,8 @@ Now we are ready to train the network.  The following command can be invoked to 
 2. Halt the training and use the partially trained model (`backup/yolo-voc_1000.weights`) for multi-gpu training: `./darknet detector train data/voc.data yolo-voc.cfg yolo-voc_1000.weights -gpus 0,1,2,3`
 
 Note this assumes you have 4 GPUs.  If you only have 2, simply use `-gpus 0,1` flag.
+
+<a name="training-custom" />
 
 ### Train on Custom Data
 For this explanation, the dataset name will be named bmw and all example files explained below will be set accordingly.  Appropriate changes to file name will be necessary.  To train a YOLO network on a custom dataset, the following steps must be accomplished.
