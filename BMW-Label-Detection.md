@@ -10,14 +10,14 @@ This Wiki page provides information about the BMW label dataset including how to
 This data was provided by BMW with the caveat that we do not distribute the data.  With that said, once you download the data, keep it on your local machine or on your Palmetto user account (don't post anywhere or make it available for anyone else to gain access, i.e. Github, etc.).  There are 2 easy ways to download these datasets (NOTE: the URL will only work if you are on the Clemson network, so it is necessary to either be on campus or use a VPN to retrieve the data):
   * Downloadable link <a href="http://130.127.248.47/BMW_Labels.zip">Download BMW Dataset</a>,<a href="http://130.127.248.49/test.zip">Download BMW Test Set</a>
   * Use wget to download dataset (This is good for downloading directly to Palmetto):
-  Download BMW Dataset
-  ```
-  wget http://130.127.248.47/BMW_Labels.zip
-  ```
-  Download BMW Test Set
-  ```
-  wget http://130.127.248.49/test.zip
-  ```
+    * Download BMW Dataset
+    ```
+    wget http://130.127.248.47/BMW_Labels.zip
+    ```
+    * Download BMW Test Set
+    ```
+    wget http://130.127.248.49/test.zip
+    ```
 
 You will be required to enter a password once you have downloaded the dataset, which will be provided on a different channel (you will receive the password on the CUFCTLDLBD Slack Group).
 
