@@ -7,6 +7,7 @@ Below you will find instructions on how to install Darknet and set all dependenc
   * <a href="#training">Training Darknet</a>
   * <a href="#training-custom">Training Darknet on Custom Dataset</a>
   * <a href="#testing-custom">Testing Custom Weights</a>
+  * <a href="#evaluation">Evaluation of Trained Networks</a>
 
 <a name="explanation" />
 
@@ -335,3 +336,7 @@ Once you have trained your own set of weights, you can now easily test your netw
 ```
 ./darknet detector test data/bmw.data cfg/yolo-bmw.cfg backup/yolo-bmw_final.weights <path-to-test-image.jpg>
 ```
+
+<a name="evaluation" />
+
+### Evaluation of Trained Networks
