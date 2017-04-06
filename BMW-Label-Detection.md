@@ -19,9 +19,7 @@ This data was provided by BMW with the caveat that we do not distribute the data
       wget http://130.127.248.49/test.zip
       ```
 
-You will be required to enter a password once you have downloaded the dataset, which will be provided on a different channel (you will receive the password on the CUFCTLDLBD Slack Group).
-
-As you are training your network and would like to test the accuracy on some other data, you are more than welcome to create your own supplemental dataset or you can simply use this <a href="http://130.127.248.49/test.zip">Download BMW Test Set</a>
+You will be required to enter a password once you have downloaded the dataset, which will be provided on a different channel (you will receive the password on the CUFCTLDLBD Slack Group).  The BMW_Labels should be used to develop your training set.  After training is complete, the `test` set can be used to determine how well your network performs.
 
 Once you have the test set, you will need a text file to work with the 'recall' function.  To generate that simply use the following command from inside the test/images directory:
 
@@ -32,7 +30,7 @@ ls -d -1 $PWD/*.* > bmw.test
 <a name="augmentation" />
 
 ## Task for dataset augmentation/manipulation
-Provided with the dataset is a python script which will aide you in completing the task for data augmentation and manipulation.  The comments present in this file show where adding and modifying code is necessary to create the dataset.  However, before modifying this file, it may be necessary to simply test out some image processing techniques on the images.
+Provided in this repository is a python script which will aide you in completing the task of data augmentation and manipulation.  The comments present in this file show where adding and modifying code is necessary to create the dataset.  However, before modifying this file, it may be necessary to simply test out some image processing techniques on the images.  The file can be found at [generate-data.py](https://github.com/CUFCTL/DLBD/blob/master/scripts/generate-data.py)
 
 For *label manipulations*, you should begin thinking of types of image manipulation can be done and think of how each one could coincide with an actual scenario that would be encountered in a warehouse.  For example, you could perform Gaussian Blur on the labels before placing them on a background to simulate the camera not being completely steady when the detection system is running.  Feel free to go as in-depth with this study as you feel necessary (i.e. using multiple image processing techniques simultaneously or pipelined to achieve a different result).  Some helpful links that may point you in the right direction include:
   * <a href="http://docs.opencv.org/3.0-beta/doc/py_tutorials/py_tutorials.html">OpenCV Python Tutorials</a>
