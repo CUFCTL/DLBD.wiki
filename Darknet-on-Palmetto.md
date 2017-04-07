@@ -269,8 +269,8 @@ For this explanation, the dataset name will be named `bmw` and all example files
 
 1. Create a model file `yolo-bmw.cfg` containing the network architecture with the same contents as in `yolo-voc.cfg` (or any other model as a starting point).  This can be done by simply copying `yolo-voc.cfg` and renaming it.  Inside `yolo-bmw.cfg` make the following changes:
 
-  * change `classes=20` near the bottom of the model file to your number of classes
-  * change `filters=125` to `filters=(classes + coords + 1)*num` where coords, num, and classes are defined in the model file already (right below).  Calculate the number of filters for your specific dataset.
+    * change `classes=20` near the bottom of the model file to your number of classes
+    * change `filters=125` to `filters=(classes + coords + 1)*num` where coords, num, and classes are defined in the model file already (right below).  Calculate the number of filters for your specific dataset.
 
     For example, for 10 objects, the changed parameters in the model file should be
     ```
