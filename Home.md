@@ -31,7 +31,7 @@ Deep Learning is currently a very popular paradigm of machine learning research 
 ## Creative Inquiry Data Space
 A large data drive is present on an ECEFTL lab machine with space allocated for Creative Inquiry use.  This data drive is for use with code, datasets, resulting images, and any other relevant information that needs to be stored in a permanent location.  Each CI member will be given access to this data partition and will be given a directory solely dedicated for their own storage.  This should be where all data should be placed that needs to be stored long term or shared with the CI leaders, etc.  **DO NOT** go into other user's directories and remove or create any data.  Only manipulate the data that is in your directory.
 
-The directories are created with a user `dlbd` for which you will use when issuing commands like `scp` or `sftp` to copy data to/from your local machine to Palmetto to this machine.  The following commands will allow you to copy files to/from your local machine to palmetto, to the lab machine, and to/from palmetto and the lab machine.  (NOTE: use the -r flag to copy an entire directory from one location to another, instead of file by file)
+The directories are created with a user `dlbd` for which you will use when issuing commands like `scp` or `sftp` to copy data to/from your local machine to Palmetto to this machine.  The following commands will allow you to copy files to/from your local machine to palmetto, to the lab machine, and to/from palmetto and the lab machine.  Make sure that if you are copying files to/from the lab machine that you are either on campus or logged intot eh VPN as it won't work otherwise.  (NOTE: use the -r flag to copy an entire directory from one location to another, instead of file by file)
 
 ```
 # Local to Palmetto
@@ -42,7 +42,7 @@ scp <cu-username>@user.palemtto.clemson.edu:<path-to-file> <destination-director
 # Local to FCTL Machine
 scp <path-to-file> dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<destination-directory>
 # FCTL Machine to Local
-scp dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/<cu-username>/<path-to-file> <destination-directory>
+scp dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<path-to-file> <destination-directory>
 
 # Palmetto to FCTL Machine
 scp <cu-username>@user.palmetto.clemson.edu:<path-to-file> dlbd@eceftl10.ces.clemson.edu:/data/ci-dlbd/users/<cu-username>/<destination-directory>
