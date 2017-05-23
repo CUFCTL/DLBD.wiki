@@ -265,9 +265,9 @@ Note this assumes you have 4 GPUs.  If you only have 2, simply use `-gpus 0,1` f
 <a name="training-custom" />
 
 ### Train on Custom Data
-For this explanation, the dataset name will be named `bmw` and all example files explained below will be set accordingly.  Appropriate changes to file names will be necessary.  To train a YOLO network on a custom dataset, the following steps must be accomplished.
+For this explanation, the dataset name will be named `custom` and all example files explained below will be set accordingly.  Appropriate changes to file names will be necessary.  To train a YOLO network on a custom dataset, the following steps must be accomplished.
 
-1. Create a model file `yolo-bmw.cfg` containing the network architecture with the same contents as in `yolo-voc.cfg` (or any other model as a starting point).  This can be done by simply copying `yolo-voc.cfg` and renaming it.  Inside `yolo-bmw.cfg` make the following changes:
+1. Create a model file `yolo-custom.cfg` containing the network architecture with the same contents as in `yolo-voc.cfg` (or any other model as a starting point).  This can be done by simply copying `yolo-voc.cfg` and renaming it.  Inside `yolo-custom.cfg` make the following changes:
 
     * change `classes=20` near the bottom of the model file to your number of classes
     * change `filters=125` to `filters=(classes + coords + 1)*num` where coords, num, and classes are defined in the model file already (right below).  Calculate the number of filters for your specific dataset.
@@ -281,14 +281,14 @@ For this explanation, the dataset name will be named `bmw` and all example files
     classes=10
     ``` 
 
-2. Create a label file `bmw.names` with each line containing one of the classes.  This is the same file that was created when using the `convert-kitti-to-yolo.py` script before.
-3. Create a data file `bmw.data` containing information about the training/val images, etc.
+2. Create a label file `custom.names` with each line containing one of the classes.  This is the same file that was created when using the `convert-kitti-to-yolo.py` script before.
+3. Create a data file `custom.data` containing information about the training/val images, etc.
    
     ```
     classes = 10        # Change this to the number of classes in your dataset
     train   = train.txt # Change this to the path of train.txt (created by `convert-kitti-to-yolo.py`)
     valid   = val.txt   # Change this to the path of val.txt (created by `convert-kitti-to-yolo.py`)
-    names   = bmw.names # Change this to the path of the file created in (2) (i.e. data/bmw.names)
+    names   = custom.names # Change this to the path of the file created in (2) (i.e. data/custom.names)
     backup  = backup/   # Directory where all intermediate weights generated during training are stored
     ```
 
@@ -307,13 +307,13 @@ For this explanation, the dataset name will be named `bmw` and all example files
     0 0.420312 0.395833 0.140625 0.166667
     ```
 
-    Text files `train.txt` and `val.txt` should have also been created enumerating the contents of the image folders and should appear as follow (with the path the images being `/data/bmw/`):
+    Text files `train.txt` and `val.txt` should have also been created enumerating the contents of the image folders and should appear as follow (with the path the images being `/data/custom/`):
     ```
-    /data/bmw/train/images-yolo/img1.jpg
-    /data/bmw/train/images-yolo/img2.jpg
+    /data/custom/train/images-yolo/img1.jpg
+    /data/custom/train/images-yolo/img2.jpg
     ...
-    /data/bmw/val/images-yolo/img1.jpg
-    /data/bmw/val/images-yolo/img2.jpg
+    /data/custom/val/images-yolo/img1.jpg
+    /data/custom/val/images-yolo/img2.jpg
     ```
 
 5. If not already downloaded, download pretrained weights from [Darknet_448](http://pjreddie.com/media/files/darknet19_448.conv.23)
@@ -321,7 +321,7 @@ For this explanation, the dataset name will be named `bmw` and all example files
 6. Begin training by invoking the following command with all the files just created:
    
     ```
-    ./darknet detector train data/bmw.data cfg/yolo-bmw.cfg weights/darknet19_448.conv.23
+    ./darknet detector train data/custom.data cfg/yolo-custom.cfg weights/darknet19_448.conv.23
     ```
 
     It may also be helpful to use the [train-darknet.pbs](https://github.com/CUFCTL/DLBD/blob/master/scripts/train-darknet.pbs) script to run on a non-interactive node.  This allows you to train without making sure the session doesn't get killed.  Make sure to change the `.pbs` script to reflect the paths to each of your files you create.
@@ -334,7 +334,7 @@ For this explanation, the dataset name will be named `bmw` and all example files
 Once you have trained your own set of weights, you can now easily test your network to see how well it did.  Simply use the files that you generated for training with the files generated during training to test.  An example is show below:
 
 ```
-./darknet detector test data/bmw.data cfg/yolo-bmw.cfg backup/yolo-bmw_final.weights <path-to-test-image.jpg>
+./darknet detector test data/custom.data cfg/yolo-custom.cfg backup/yolo-custom_final.weights <path-to-test-image.jpg>
 ```
 
 <a name="evaluation" />
@@ -355,23 +355,23 @@ list *plist = get_paths("data/voc.2007.test");
 Simply change this to the full path to your list of validation image (`val.txt`).
 
 ```
-list *plist = get_paths("/data/bmw/val.txt");
+list *plist = get_paths("/data/custom/val.txt");
 ```
 
-Another option is to use the <a href="http://130.127.248.49/test.zip">BMW Test Set</a> for evaluation.  Simply unzip the file and inside the `test/images/` directory, execute the following command:
+Another option is to use the <a href="http://130.127.248.49/test.zip">Test Set</a> for evaluation.  Simply unzip the file and inside the `test/images/` directory, execute the following command:
 
 ```
-ls -d -1 $PWD/*.* > bmw.test
+ls -d -1 $PWD/*.* > custom.test
 ```
 
-If you choose this test set, simply replace `data/voc.2007.test` with `<full-path>/bmw.test` above in `src/detector.c`.
+If you choose this test set, simply replace `data/voc.2007.test` with `<full-path>/custom.test` above in `src/detector.c`.
 
 Since we have made changes to the code, we must now build it again (don't worry it will only build the file you changed).  Simply type `make` in the top-level Darknet directory with the Makefile in it.
 
 Once you have rebuilt darknet, you can now evaluate the performance using the recall and IoU metrics as follows:
 
 ```
-./darknet detector recall data/bmw.data cfg/yolo-bmw.cfg backup/yolo-bmw_final.weights
+./darknet detector recall data/custom.data cfg/yolo-custom.cfg backup/yolo-custom_final.weights
 ```
 
 This goes through each image in the validation directory and calculates IoU and recall.  The final line of the execution should appear as follows (giving you the final recall and IoU for the validation set):
