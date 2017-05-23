@@ -1,8 +1,8 @@
-This Wiki page provides information about the BMW label dataset including how to download the dataset, the testing set, what is provided in these download as well as some of the things that should be done with the dataset.
+This Wiki page provides information about the label dataset including how to download the dataset, the testing set, what is provided in these download as well as some of the things that should be done with the dataset.
 
   * <a href="#download">Download Datasets</a>
   * <a href="#augmentation">Data Augmentation Tasks</a>
-  * <a href="#training">Training BMW Labels</a>
+  * <a href="#training">Training Labels</a>
 
 <a name="download" />
 
@@ -10,11 +10,11 @@ This Wiki page provides information about the BMW label dataset including how to
 This data was provided by BMW with the caveat that we do not distribute the data.  With that said, once you download the data, keep it on your local machine or on your Palmetto user account (don't post anywhere or make it available for anyone else to gain access, i.e. Github, etc.).  There are 2 easy ways to download these datasets (NOTE: the URL will only work if you are on the Clemson network, so it is necessary to either be on campus or use a VPN to retrieve the data):
   * Downloadable link <a href="http://130.127.248.49/BMW_Labels.zip">Download BMW Dataset</a>, <a href="http://130.127.248.49/test.zip">Download BMW Test Set</a>
   * Use wget to download dataset (This is good for downloading directly to Palmetto):
-    * Download BMW Dataset
+    * Download Dataset
       ```
       wget http://130.127.248.49/BMW_Labels.zip
       ```
-    * Download BMW Test Set
+    * Download Test Set
       ```
       wget http://130.127.248.49/test.zip
       ```
@@ -44,11 +44,11 @@ You are free to choose whichever backgrounds you would like for creating your da
 
 <a name="training" />
 
-## Training a YOLO network with the BMW dataset
-Once you have created your dataset (including image manipulations) with backgrounds, you can begin the training process.  The script provided in this repo [generate-data.py](https://github.com/CUFCTL/DLBD/blob/master/scripts/generate-data.py) should provide an entire dataset with accompanying labels for each image.  It may be simpler (and faster) to execute [generate-data.pbs](https://github.com/CUFCTL/DLBD/blob/master/scripts/generate-data.pbs) instead of the python file directly as this does not need an interactive node.  If you choose to use the `.pbs` file, simply change the <path to generate-data.py script> line in the file and then run `qsub generate-data.pbs`.  This will execute on the next available node and does not need interaction from the user.  After executing the `generate-data.py` script (or `generate-data.pbs`), your directories should be structured as follows (note: directory name vary, but here is `bmw-barcode-detection`):
+## Training a YOLO network with the dataset
+Once you have created your dataset (including image manipulations) with backgrounds, you can begin the training process.  The script provided in this repo [generate-data.py](https://github.com/CUFCTL/DLBD/blob/master/scripts/generate-data.py) should provide an entire dataset with accompanying labels for each image.  It may be simpler (and faster) to execute [generate-data.pbs](https://github.com/CUFCTL/DLBD/blob/master/scripts/generate-data.pbs) instead of the python file directly as this does not need an interactive node.  If you choose to use the `.pbs` file, simply change the <path to generate-data.py script> line in the file and then run `qsub generate-data.pbs`.  This will execute on the next available node and does not need interaction from the user.  After executing the `generate-data.py` script (or `generate-data.pbs`), your directories should be structured as follows (note: directory name vary, but here is `barcode-detection`):
 
 ```
-bmw-barcode-detection
+barcode-detection
 |-----train
       |-----images
       |-----labels
@@ -66,7 +66,7 @@ where `dataset-directory` is the top-level directory containing train and val sp
 Once the labels have been converted into YOLO format (directory structure below), you are ready to follow the tutorial for training a network on your data.  The tutorial can be found at [Darknet on Palmetto](Darknet-on-Palmetto#training-custom).
 
 ```
-bmw-barcode-detection
+barcode-detection
 |-----train
       |-----images_kitti
       |-----images_yolo
