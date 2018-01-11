@@ -27,3 +27,10 @@ Add necessary modules
     module add anaconda3/4.3.0
     module add cuda-toolkit/8.0.44
     module add cuDNN/8.0v6
+
+Build the Protobuf Compiler (protoc)
+
+    mkdir ${HOME}/bin/protoc
+    curl -OL https://github.com/google/protobuf/releases/download/v3.2.0/protoc-3.2.0-linux-x86_64.zip
+    unzip protoc-3.2.0-linux-x86_64.zip -d ${HOME}/bin/protoc/
+    rm protoc-3.2.0-linux-x86_64.zip
