@@ -3,6 +3,7 @@ Below you will find information about the projects and software used during the 
   * <a href="#description">Project Description</a>
   * <a href="#setup">Setup on Palmetto Cluster</a>
   * <a href="#clone">Clone/Setup TF Object Detection API</a>
+  * <a href="#schedule">Semester Schedule</a>
 
 <a name="description" />
 
@@ -91,3 +92,12 @@ Test to make sure the Protobuf compiler is installed correctly
 
     OK
 
+<a name="schedule" />
+
+| Week 	| Topic                                                             	| Deliverable                                          	|
+|------	|-------------------------------------------------------------------	|------------------------------------------------------	|
+| 1    	|           Introduction/Explanation of Semester Projects           	|      Installation of TF API on Palmetto Cluster      	|
+| 2    	| One Class Detection (create custom dataset, label 1 or 2 classes) 	|       Dataset of 200+ images w/ 1 or 2 classes       	|
+| 3    	|                     Train small custom dataset                    	|      Results from training including loss values     	|
+| 4    	|              Discuss Inference and Freezing TF models             	| Use Jupyter Notebook for  inference on trained model 	|
+| 5    	|                                                                   	|                                                      	|
