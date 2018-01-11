@@ -62,4 +62,29 @@ Clone the Tensorflow models repository (containing the object detection API) alo
 Add the following paths to your .bashrc file:
 
     export PATH=${PATH}:${HOME}/bin/protoc/bin
-    export PYTHONPATH=${PYTHONPATH}:${HOME}
+    export PYTHONPATH=${PYTHONPATH}:${HOME}/ci-models/research
+    export PYTHONPATH=${PYTHONPATH}:${HOME}/ci-models/research/slim
+
+Source your .bashrc file so environment variables are updated
+
+    source ~/.bashrc
+
+With the Anaconda environment activated, compile the Protobuf libraries
+
+    cd ${HOME}/ci-models/research
+    protoc object_detection/protos/*.protos --python_out=.
+    # NOTE: This should produce no output if everything is correct
+
+Test to make sure the Protobuf compiler is installed correctly
+
+    cd ${HOME}/ci-models/research
+    python object_detection/builders/model_builder_test.py
+
+    # The result should be as follows
+    .......
+
+    ----------------------------------------------------------------------
+    Ran 7 tests in 0.044s
+
+    OK
+
