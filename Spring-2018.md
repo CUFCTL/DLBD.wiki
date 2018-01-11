@@ -94,6 +94,8 @@ Test to make sure the Protobuf compiler is installed correctly
 
 <a name="schedule" />
 
+# Semester Schedule
+
 | Week 	| Topic                                                             	| Deliverable                                          	|
 |------	|-------------------------------------------------------------------	|------------------------------------------------------	|
 | 1    	|           Introduction/Explanation of Semester Projects           	|      Installation of TF API on Palmetto Cluster      	|
