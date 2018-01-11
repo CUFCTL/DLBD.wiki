@@ -1,0 +1,18 @@
+Below you will find information about the projects and software used during the Spring 2018 semester of the DLBD Creative Inquiry
+
+  * <a href="#description">Project Description</a>
+  * <a href="#setup">Setup on Palmetto Cluster</a>
+
+<a name="description" />
+
+# Project Description
+
+Throughout the course of the semester, you will train and evaluate numerous networks for object detection on self-crafted datasets, well-known public datasets, and a few research-related datasets.  The [Tensorflow Object Detection API](https://github.com/tensorflow/models/tree/master/research/object_detection) will be used to aide the training and evaluation processes for your neural networks.
+
+You will be using the [Palmetto Cluster](https://www.palmetto.clemson.edu/palmetto/) for all training and evaluation.  If you have a GPU in your machine and would like to try setting up the environment on your machine feel free; however, training on a machine without a GPU will be infeasible due to the size of some of the models.  If you do not have an account for the Palmetto Cluster go [here](http://citi.clemson.edu/new-account/) before proceeding.  Once you are able to log onto the cluster, follow the steps to create your environment and setup modules for training.
+
+<a name="setup" />
+
+# Setup on Palmetto Cluster
+
+*Note: Setup should only need to occur once.  Skip this step if you have already setup everything.*
