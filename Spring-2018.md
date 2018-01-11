@@ -34,3 +34,28 @@ Build the Protobuf Compiler (protoc)
     curl -OL https://github.com/google/protobuf/releases/download/v3.2.0/protoc-3.2.0-linux-x86_64.zip
     unzip protoc-3.2.0-linux-x86_64.zip -d ${HOME}/bin/protoc/
     rm protoc-3.2.0-linux-x86_64.zip
+
+Create an Anaconda Environment
+
+    # Create conda environment
+    conda create -n ci-py35 python=3.5 --yes
+
+    # Activate the created environment
+    source activate
+
+    # Install necessary python packages
+    pip install tensorflow-gpu
+    pip install jupyter
+    pip install matplotlib
+    pip install numpy
+    pip install lxml
+    pip install Pillow
+    pip install halo
+    pip install opencv-python
+
+# Test
+
+Add the following paths to your .bashrc file:
+
+    export PATH=${PATH}:${HOME}/bin/protoc/bin
+    export PYTHONPATH=${PYTHONPATH}:${HOME}
