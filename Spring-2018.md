@@ -41,7 +41,7 @@ Create an Anaconda Environment
     conda create -n ci-py35 python=3.5 --yes
 
     # Activate the created environment
-    source activate
+    source activate ci-py35
 
     # Install necessary python packages
     pip install tensorflow-gpu
@@ -53,7 +53,7 @@ Create an Anaconda Environment
     pip install halo
     pip install opencv-python
 
-# Test
+# Clone and setup Tensorflow Object Detection API
 
 Add the following paths to your .bashrc file:
 
