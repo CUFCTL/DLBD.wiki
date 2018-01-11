@@ -2,6 +2,7 @@ Below you will find information about the projects and software used during the 
 
   * <a href="#description">Project Description</a>
   * <a href="#setup">Setup on Palmetto Cluster</a>
+  * <a href="#clone">Clone/Setup TF Object Detection API</a>
 
 <a name="description" />
 
@@ -52,6 +53,8 @@ Create an Anaconda Environment
     pip install Pillow
     pip install halo
     pip install opencv-python
+
+<a name="clone" />
 
 # Clone/Setup Tensorflow Object Detection API
 
