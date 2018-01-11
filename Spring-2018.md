@@ -15,4 +15,15 @@ You will be using the [Palmetto Cluster](https://www.palmetto.clemson.edu/palmet
 
 # Setup on Palmetto Cluster
 
-*Note: Setup should only need to occur once.  Skip this step if you have already setup everything.*
+*Note: Setup should only need to occur once.  Skip this step if you have already set up everything.*
+
+Retrieve a node with a GPU
+
+    qsub -I -v cores=20 -l select=1:ncpus=20:mem=16gb:ngpus=2:gpu_model=k40,walltime=48:00:00
+
+Add necessary modules
+
+    # Note: these can be added to the .bashrc (so as not to have to add them every time)
+    module add anaconda3/4.3.0
+    module add cuda-toolkit/8.0.44
+    module add cuDNN/8.0v6
