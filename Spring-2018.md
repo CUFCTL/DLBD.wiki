@@ -80,7 +80,7 @@ Test to make sure the Protobuf compiler is installed correctly
     cd ${HOME}/ci-models/research
     python object_detection/builders/model_builder_test.py
 
-    # The result should be as follows
+    # The result should be as follows (or something similar)
     .......
 
     ----------------------------------------------------------------------
