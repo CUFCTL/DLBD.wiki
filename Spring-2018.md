@@ -110,4 +110,4 @@ Test to make sure the Protobuf compiler is installed correctly
 
 # Presentations
 
-[![CI Introduction](images/CI_Introduction_1_18_18.png)](presentations/CI_Introduction_1_18_18.pdf "CI Introduction Presentation")
+[CI Introduction](presentations/CI_Introduction_1_18_18.pdf "CI Introduction Presentation")
