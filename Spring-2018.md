@@ -4,6 +4,7 @@ Below you will find information about the projects and software used during the 
   * <a href="#setup">Setup on Palmetto Cluster</a>
   * <a href="#clone">Clone/Setup TF Object Detection API</a>
   * <a href="#schedule">Semester Schedule</a>
+  * <a href="#presentations">Presentations</a>
 
 <a name="description" />
 
@@ -103,3 +104,10 @@ Test to make sure the Protobuf compiler is installed correctly
 | 3    	|                     Train small custom dataset                    	|      Results from training including loss values     	|
 | 4    	|              Discuss Inference and Freezing TF models             	| Use Jupyter Notebook for  inference on trained model 	|
 | 5    	|                                                                   	|                                                      	|
+
+
+<a name="presentations" />
+
+# Presentations
+
+[CI Introduction](presentations/CI_Introduction_1_18_18.pdf "CI Introduction Presentation")
