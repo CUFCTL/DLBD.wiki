@@ -77,7 +77,7 @@ Source your .bashrc file so environment variables are updated
 With the Anaconda environment activated, compile the Protobuf libraries
 
     cd ${HOME}/ci-models/research
-    protoc object_detection/protos/*.protos --python_out=.
+    protoc object_detection/protos/*.proto --python_out=.
     # NOTE: This should produce no output if everything is correct
 
 Test to make sure the Protobuf compiler is installed correctly
