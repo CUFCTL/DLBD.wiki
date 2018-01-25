@@ -100,11 +100,22 @@ First, you will take a small portion of a given dataset and perform what is call
 
 The Tensorflow Object Detection API uses the [TFRecord file format](https://www.tensorflow.org/api_guides/python/python_io#tfrecords_format_details), so the first thing that needs to be done before any type of training is making sure your dataset is converted into this format.  Since the labels are already in PASCAL VOC format, you can simply run a set of scripts that will place the files in the correct directories, create the training and validation set split, and then create the TFRecords needed for training.  Copy the following files to the given locations and then execute the following commands:
 
+    # Make sure your images and annotations are in the following directory: `${HOME}/ci-models/data/${CLASS} where class is the name of the object you were given to identify (i.e. car4 or person 7)
+
+    # Copy the following files to the ci-models directory from Spring2018/src
+    # convert_data.py
+    # create_trainval.py
+    # create_ci_tfrecords.py
+    # utils.py
+
     # Convert the data to have the correct file structure
     # From ci-models directory
+    export CLASS=<your class name here>
     python convert_data.py \
         --ci_path ${HOME}/ci-models/data/${CLASS}/ \
         --out_path ${HOME}/ci-models/data/CIdevkit/ \
+
+This will produce a directory called CIdevkit within which will be another directory called CI2018.  Inside this directory, you can find all the images and annotations that were created for your dataset.
 
     # Split the data into training and validation
     # From ci-models directory
@@ -112,6 +123,8 @@ The Tensorflow Object Detection API uses the [TFRecord file format](https://www.
         --out_path ${HOME}/ci-models/data/CIdevkit/ \
         --train 0.75 \
         --val 0.25
+
+This will produce a `train.txt` and a `val.txt` listing the images that will be used for training and those that will be used for validation.
 
     # Create the TFRecords from the newly created training and validation split
     # From ci-models directory
