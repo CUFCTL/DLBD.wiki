@@ -55,8 +55,6 @@ Create an Anaconda Environment
 
 ## Setup Tensorflow Object Detection API
 
-# Clone/Setup Tensorflow Object Detection API
-
 Clone the Tensorflow models repository (containing the object detection API) along with many other projects being explored by Google.  Feel free to explore other projects in your free time if you are interested.
 
     git clone https://github.com/tensorflow/models.git ci-models
