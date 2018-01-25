@@ -98,6 +98,24 @@ Test to make sure the Protobuf compiler is installed correctly
 
 First, you will take a small portion of a given dataset and perform what is called `labeling`.  For a large dataset, this is a tedious task, but you will only need to label 50-100 images.  To do this you will use [labelImg](https://github.com/tzutalin/labelImg), a tool designed to make labeling much easier.  Simply download the dataset given to you and open the directory with the `labelImg` tool.  You will then be able to draw bounding boxes on the image.  Once you are satisfied with the bounding boxes you have drawn simply click save and it will save the `label` file into what is known as [PASCAL VOC format](http://host.robots.ox.ac.uk/pascal/VOC/).  This is the format you will need to start with for the training of the data.
 
+Retrieve the images with the following command:
+
+    wget https://eceftl10.ces.clemson.edu/<class-name>.zip
+
+where <class-name> should be the class that is given to you.  The following chart will give you the class you will be dealing with since everyone will have a different object to start with.
+
+| Name           | Class (Object) |
+|----------------|:--------------:|
+| Charles Carter |      boat2     |
+| Keith Hammock  |      car1      |
+| David Langbehn |      car18     |
+| Lane Enloe     |      car5      |
+| Ryan Macrae    |     person1    |
+| Michael Nelson |    person24    |
+| Casey Sumner   |     person6    |
+| Tianyi Zhang   |     person8    |
+
+
 The Tensorflow Object Detection API uses the [TFRecord file format](https://www.tensorflow.org/api_guides/python/python_io#tfrecords_format_details), so the first thing that needs to be done before any type of training is making sure your dataset is converted into this format.  Since the labels are already in PASCAL VOC format, you can simply run a set of scripts that will place the files in the correct directories, create the training and validation set split, and then create the TFRecords needed for training.  Copy the following files to the given locations and then execute the following commands:
 
 Make sure your images and annotations are in the following directory: `${HOME}/ci-models/data/${CLASS}` where class is the name of the object you were given to identify (i.e. car4 or person 7)
