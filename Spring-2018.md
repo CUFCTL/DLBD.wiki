@@ -100,7 +100,7 @@ First, you will take a small portion of a given dataset and perform what is call
 
 Retrieve the images with the following command:
 
-    wget https://eceftl10.ces.clemson.edu/<class-name>.zip
+    wget http://eceftl10.ces.clemson.edu/<class-name>.zip
 
 where <class-name> should be the class that is given to you.  The following chart will give you the class you will be dealing with since everyone will have a different object to start with.
 
