@@ -146,20 +146,23 @@ This will produce a directory called CIdevkit within which will be another direc
 This will produce a `train.txt` and a `val.txt` listing the images that will be used for training and those that will be used for validation.
 
     # Create the TFRecords from the newly created training and validation split
+    # Create directory for tfrecords to be created in
+    mkdir ${HOME}/ci-models/tfrecords/
+
     # From ci-models directory
     python create_ci_tfrecords.py \
         --label_map_path=data/ci_label_map.pbtxt \
         --data_dir=${HOME}/ci-models/data/CIdevkit/ \
         --year=CI2018 \
         --set=train \
-        --output_path=${HOME}/tfrecords/ci_train.record
+        --output_path=${HOME}/ci-models/tfrecords/ci_train.record
 
     python create_ci_tfrecords.py \
         --label_map_path=data/ci_label_map.pbtxt \
         --data_dir=${HOME}/ci-models/data/CIdevkit/ \
         --year=CI2018 \
         --set=val \
-        --output_path=${HOME}/tfrecords/ci_val.record
+        --output_path=${HOME}/ci-models/tfrecords/ci_val.record
 
 <a name="schedule" />
 
