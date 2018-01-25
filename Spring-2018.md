@@ -59,7 +59,7 @@ Clone the Tensorflow models repository (containing the object detection API) alo
 
     git clone https://github.com/tensorflow/models.git ci-models
 
-Add the following paths to your .bashrc file:
+Add the following paths to your ~/.bashrc file:
 
     export PATH=${PATH}:${HOME}/bin/protoc/bin
     export PYTHONPATH=${PYTHONPATH}:${HOME}/ci-models/research
