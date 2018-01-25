@@ -96,6 +96,10 @@ Test to make sure the Protobuf compiler is installed correctly
 
 [Neural Net/Dataset Presentation](https://drive.google.com/open?id=1mcTOq5zcILwT0pHvaYE-2b287u7qVMKn "CI Neural Network and Dataset Presentation")
 
+First, you will take a small portion of a given dataset and perform what is called `labeling`.  For a large dataset, this is a tedious task, but you will only need to label 50-100 images.  To do this you will use [labelImg](https://github.com/tzutalin/labelImg), a tool designed to make labeling much easier.  Simply download the dataset given to you and open the directory with the `labelImg` tool.  You will then be able to draw bounding boxes on the image.  Once you are satisfied with the bounding boxes you have drawn simply click save and it will save the `label` file into what is known as [PASCAL VOC format](http://host.robots.ox.ac.uk/pascal/VOC/).  This is the format you will need to start with for the training of the data.
+
+The Tensorflow Object Detection API uses the [TFRecord file format](https://www.tensorflow.org/api_guides/python/python_io#tfrecords_format_details), so the first thing that needs to be done before any type of training is making sure your dataset is converted into this format.  Since the labels are already in PASCAL VOC format, you can simply use a script available in the `tensorflow/models` repository that you have cloned as `ci-models`.
+
 
 <a name="schedule" />
 
