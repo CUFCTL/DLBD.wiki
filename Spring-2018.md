@@ -1,6 +1,7 @@
 Below you will find information about the projects and software used during the Spring 2018 semester of the DLBD Creative Inquiry
 
   * <a href="#intro">Introduction (Day 1)</a>
+  * <a href="#neuralnetintro">Neural Net Intro and Datasets (Day 2)</a>
   * <a href="#schedule">Semester Schedule</a>
 
 <a name="intro" />
@@ -87,6 +88,13 @@ Test to make sure the Protobuf compiler is installed correctly
     Ran 7 tests in 0.044s
 
     OK
+
+
+<a name="neuralnetintro" />
+
+# Neural Network Introduction and Dataset Creation
+
+[Neural Net/Dataset Presentation](https://drive.google.com/open?id=1mcTOq5zcILwT0pHvaYE-2b287u7qVMKn "CI Neural Network and Dataset Presentation")
 
 
 <a name="schedule" />
