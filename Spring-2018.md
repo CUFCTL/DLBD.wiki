@@ -98,8 +98,36 @@ Test to make sure the Protobuf compiler is installed correctly
 
 First, you will take a small portion of a given dataset and perform what is called `labeling`.  For a large dataset, this is a tedious task, but you will only need to label 50-100 images.  To do this you will use [labelImg](https://github.com/tzutalin/labelImg), a tool designed to make labeling much easier.  Simply download the dataset given to you and open the directory with the `labelImg` tool.  You will then be able to draw bounding boxes on the image.  Once you are satisfied with the bounding boxes you have drawn simply click save and it will save the `label` file into what is known as [PASCAL VOC format](http://host.robots.ox.ac.uk/pascal/VOC/).  This is the format you will need to start with for the training of the data.
 
-The Tensorflow Object Detection API uses the [TFRecord file format](https://www.tensorflow.org/api_guides/python/python_io#tfrecords_format_details), so the first thing that needs to be done before any type of training is making sure your dataset is converted into this format.  Since the labels are already in PASCAL VOC format, you can simply use a script available in the `tensorflow/models` repository that you have cloned as `ci-models`.
+The Tensorflow Object Detection API uses the [TFRecord file format](https://www.tensorflow.org/api_guides/python/python_io#tfrecords_format_details), so the first thing that needs to be done before any type of training is making sure your dataset is converted into this format.  Since the labels are already in PASCAL VOC format, you can simply run a set of scripts that will place the files in the correct directories, create the training and validation set split, and then create the TFRecords needed for training.  Copy the following files to the given locations and then execute the following commands:
 
+    # Convert the data to have the correct file structure
+    # From ci-models directory
+    python convert_data.py \
+        --ci_path ${HOME}/ci-models/data/${CLASS}/ \
+        --out_path ${HOME}/ci-models/data/CIdevkit/ \
+
+    # Split the data into training and validation
+    # From ci-models directory
+    python create_trainval_set.py \
+        --out_path ${HOME}/ci-models/data/CIdevkit/ \
+        --train 0.75 \
+        --val 0.25
+
+    # Create the TFRecords from the newly created training and validation split
+    # From ci-models directory
+    python create_ci_tfrecords.py \
+        --label_map_path=data/ci_label_map.pbtxt \
+        --data_dir=${HOME}/ci-models/data/CIdevkit/ \
+        --year=CI2018 \
+        --set=train \
+        --output_path=${HOME}/tfrecords/ci_train.record
+
+    python create_ci_tfrecords.py \
+        --label_map_path=data/ci_label_map.pbtxt \
+        --data_dir=${HOME}/ci-models/data/CIdevkit/ \
+        --year=CI2018 \
+        --set=val \
+        --output_path=${HOME}/tfrecords/ci_val.record
 
 <a name="schedule" />
 
