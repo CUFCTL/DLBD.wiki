@@ -143,12 +143,12 @@ The Tensorflow Object Detection API uses the [TFRecord file format](https://www.
 
 Make sure your images and annotations (XML files) are in the following directory: `${HOME}/ci-models/data/${CLASS}` where class is the name of the object you were given to identify (i.e. car4 or person 7)
 
-Copy the following files to the ci-models directory from Spring2018/src
+Copy the following files to the ci-models directory from [Spring2018/src](https://github.com/CUFCTL/DLBD/tree/master/Spring2018/src):
 
-    # convert_data.py
-    # create_trainval.py
-    # create_ci_tfrecords.py
-    # utils.py
+* `convert_data.py`
+* `create_trainval.py`
+* `create_ci_tfrecords.py`
+* `utils.py`
 
     # Convert the data to have the correct file structure
     # From ci-models directory
