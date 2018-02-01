@@ -164,7 +164,7 @@ Copy the following files to the ci-models directory from [Spring2018/src](https:
         # From ci-models directory
         python convert_data.py \
             --ci_path ${HOME}/ci-models/data/ \
-            --out_path ${HOME}/ci-models/data/CIdevkit/ \
+            --out_path ${HOME}/ci-models/data/CIdevkit/
    
 
 This will produce a directory called CIdevkit within which will be another directory called CI2018.  Inside this directory, you can find all the images and annotations that were created for your dataset.  This will also produce a label map file (.pbtxt) in the `data` directory which is a structured file which holds the classes that should be detected by the network.  The following is a simple example of an entry in the label map file:
