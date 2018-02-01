@@ -3,6 +3,7 @@ Below you will find information about the projects and software used during the 
   * <a href="#intro">Introduction (Day 1)</a>
   * <a href="#steps">Every Time you log into Palmetto</a>
   * <a href="#neuralnetintro">Neural Net Intro and Datasets (Day 2)</a>
+  * <a href="#training">Introduction to Training (Day 3)</a>
   * <a href="#schedule">Semester Schedule</a>
 
 <a name="intro" />
@@ -186,6 +187,14 @@ This will produce a `train.txt` and a `val.txt` listing the images that will be 
         --year=CI2018 \
         --set=val \
         --output_path=${HOME}/ci-models/tfrecords/ci_val.record
+
+<a name="training" />
+
+# Training a Neural Network
+
+Once you have successfully created the TF Record files, there are a few other things that you will need to configure before you are ready to train your first network.
+
+
 
 <a name="schedule" />
 
