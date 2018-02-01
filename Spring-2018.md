@@ -254,10 +254,14 @@ If all goes well, in the directory from which you submitted the job, you will ha
 
 # Semester Schedule
 
-| Week 	| Topic                                                             	| Deliverable                                          	|
-|------	|-------------------------------------------------------------------	|------------------------------------------------------	|
-| 1    	|           Introduction/Explanation of Semester Projects           	|      Installation of TF API on Palmetto Cluster      	|
-| 2    	| One Class Detection (create custom dataset, label 1 or 2 classes) 	|       Dataset of 200+ images w/ 1 or 2 classes       	|
-| 3    	|                     Train small custom dataset                    	|      Results from training including loss values     	|
-| 4    	|              Discuss Inference and Freezing TF models             	| Use Jupyter Notebook for  inference on trained model 	|
-| 5    	|                                                                   	|                                                      	|
+| Week | Topic | Deliverable |
+|:----:|:---------------------------------:|:----------------------------------:|
+| 1 | Introduction/Semester Explanation | Installation of TF API on Palmetto |
+| 2 | Dataset Creation and Synthesis | Create TFRecords for 1-class data |
+| 3 | Training Overview | Trained network for 1-class data |
+| 4 | Inference | Use trained models for inference |
+| 5 |  |  |
+| 6 |  |  |
+| 7 |  |  |
+| 8 |  |  |
+| 9 |  |  |
