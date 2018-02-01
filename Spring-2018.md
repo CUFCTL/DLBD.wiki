@@ -202,10 +202,43 @@ This will produce a `train.txt` and a `val.txt` listing the images that will be 
 
 Once you have successfully created the TF Record files, there are a few other things that you will need to configure before you are ready to train your first network.
 
-* Create a configuration file that will contain all "hyper-parameters" for your training.  There are some sample configuration files provided in the `ci-models` repository that you have downloaded (located in `ci-models/research/object_detection/samples/configs/`).  Located in theses there are alot of options that can be changed that will effect the outcome of your training job.  For the purposes of this tutorial, only a few changes need to be made to the configuration files:
+* [Create a configuration file](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/configuring_jobs.md) that will contain all "hyper-parameters" for your training.  There are some sample configuration files provided in the `ci-models` repository that you have downloaded (located in `ci-models/research/object_detection/samples/configs/`).  Located in theses there are alot of options that can be changed that will effect the outcome of your training job.  For the purposes of this tutorial, only a few changes need to be made to the configuration files:
   * `num_classes` should be changed to `1` for this particular experiment (should match the number of classes in your dataset)
   * Any instance of `PATH_TO_BE_CONFIGURED` for the model_checkpoint, input_path, and label_map_path (which should point to the TFRecord and .pbtxt files you created earlier in the tutorial.
 * It is recommended to use a pre-trained model to start your training instead of initializing the network with random weights.  There are many pre-trained models that are provided at [Object Detection Model Zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md).  When choosing a model, make sure that you choose the model corresponding to the sample configuration file you chose to modify.  Once you download the pre-trained model, the `fine_tune_model` in the configuration file should be set to the path of this pre-trained checkpoint.
+
+Now that you are familiar with what is needed, here are the steps to perform the aforementioned tasks and begin a training job:
+
+1. Choose a configuration file that you would like to modify and copy it to `ci-models/data/` directory.  I would recommend for your first attempt to use one of the SSD models (i.e. SSD_inception or SSD_mobilenet).  Rename the file so that it has a meaningful name.
+
+        # From ${HOME}/ci-models directory
+        cp research/object_detection/samples/configs/ssd_inception_v2_coco.config data/ssd_inception_v2_coco_ci.config
+        # OR
+        cp research/object_detection/samples/configs/ssd_mobilenet_v1_coco.config data/ssd_mobilenet_v1_coco_ci.convig
+
+2. Make a directory for pre-trained models and download one of the pre-trained models from the zoo
+
+        # From ${HOME}/ci-models directory
+        mkdir pretrained
+        cd pretrained
+        
+        wget http://download.tensorflow.org/models/object_detection/ssd_inception_v2_coco_2017_11_17.tar.gz
+        # OR 
+        wget http://download.tensorflow.org/models/object_detection/ssd_mobilenet_v1_coco_2017_11_17.tar.gz
+
+3. Modify `num_classes` and `PATH_TO_BE_CONFIGURED` variables in your new configuration file.
+
+Now you are ready to train your first network.
+
+    # From ${HOME}/ci-models directory
+    python research/object_detection/train.py \
+        --logtostderr \
+        --pipeline_config_path=${PIPELINE_CONFIG} \
+        --train_dir=${TRAIN_DIR}
+
+where ${PIPELINE_CONFIG} is the recently created configuration file and ${TRAIN_DIR} is the directory where all the training [checkpoints](https://www.tensorflow.org/get_started/checkpoints) will be saved.
+
+> NOTE: Training will sometime take more than a few hours, so either budget enough time to leave your terminal active or follow the instructions below to submit a non-interactive job to Palmetto for training.
 
 
 <a name="schedule" />
