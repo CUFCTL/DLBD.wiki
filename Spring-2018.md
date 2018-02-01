@@ -257,19 +257,3 @@ As noted above, sometime training can take hours or days (depending on the size 
 > NOTE: You will need to edit the PBS script appropriately to match the paths to your files and data as well as modify the previous command if the script isn't in your current directory.
 
 If all goes well, in the directory from which you submitted the job, you will have an output file called something similar to `train_tf.o#######`.  If something goes wrong during training, you will have a file called `train_tf.e#######` that will have the error printed inside of it.
-
-<a name="schedule" />
-
-# Semester Schedule
-
-| Week | Topic | Deliverable |
-|:----:|:---------------------------------:|:----------------------------------:|
-| 1 | Introduction/Semester Explanation | Installation of TF API on Palmetto |
-| 2 | Dataset Creation and Synthesis | Create TFRecords for 1-class data |
-| 3 | Training Overview | Trained network for 1-class data |
-| 4 | Inference | Use trained models for inference |
-| 5 |  |  |
-| 6 |  |  |
-| 7 |  |  |
-| 8 |  |  |
-| 9 |  |  |
