@@ -202,6 +202,8 @@ This will produce a `train.txt` and a `val.txt` listing the images that will be 
 
 Once you have successfully created the TF Record files, there are a few other things that you will need to configure before you are ready to train your first network.
 
+* Create a configuration file that will contain all "hyperparameters" for your training.  There are some sample configuration files provided in the `ci-models` repository that you have downloaded (located in `ci-models/research/object_detection/samples/configs/`).
+
 
 
 <a name="schedule" />
