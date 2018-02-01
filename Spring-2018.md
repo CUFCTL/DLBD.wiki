@@ -41,7 +41,7 @@ Add necessary modules
 
 Build the Protobuf Compiler (protoc)
 
-    mkdir ${HOME}/bin/protoc
+    mkdir ${HOME}/bin/protoc -p
     curl -OL https://github.com/google/protobuf/releases/download/v3.2.0/protoc-3.2.0-linux-x86_64.zip
     unzip protoc-3.2.0-linux-x86_64.zip -d ${HOME}/bin/protoc/
     rm protoc-3.2.0-linux-x86_64.zip
