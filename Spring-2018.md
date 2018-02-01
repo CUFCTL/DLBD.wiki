@@ -248,6 +248,8 @@ As noted above, sometime training can take hours or days (depending on the size 
 
 > NOTE: You will need to edit the PBS script appropriately to match the paths to your files and data as well as modify the previous command if the script isn't in your current directory.
 
+If all goes well, in the directory from which you submitted the job, you will have an output file called something similar to `train_tf.o#######`.  If something goes wrong during training, you will have a file called `train_tf.e#######` that will have the error printed inside of it.
+
 <a name="schedule" />
 
 # Semester Schedule
