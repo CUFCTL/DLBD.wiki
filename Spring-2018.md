@@ -98,17 +98,17 @@ The following commands should be run every time you log onto Palmetto:
 
 1. Retrieve a node with a GPU (DO NOT run code on login node)
 
-    qsub -I -v cores=20 -l select=1:ncpus=20:mem=16gb:ngpus=2:gpu_model=k40,walltime=48:00:00
+        qsub -I -v cores=20 -l select=1:ncpus=20:mem=16gb:ngpus=2:gpu_model=k40,walltime=48:00:00
 
 2. If you haven't added the modules to your ~/.bashrc (which is sourced every time you open a new session)
 
-    module add anaconda3/4.3.0
-    module add cuda-toolkit/8.0.44
-    module add cuDNN/8.0v6
+        module add anaconda3/4.3.0
+        module add cuda-toolkit/8.0.44
+        module add cuDNN/8.0v6
 
 3. Activate the Anaconda environment you created
 
-    source activate ci-py35
+        source activate ci-py35
 
 This should leave you on a command prompt beginning with `(ci-py35)`.
 
