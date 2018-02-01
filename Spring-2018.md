@@ -242,7 +242,11 @@ where ${PIPELINE_CONFIG} is the recently created configuration file and ${TRAIN_
 
 ## Training PBS Script
 
-As noted above, sometime training can take hours or days (depending on the size of the dataset, and other hyper-parameters).  Therefore, this is not conducive to having an interactive session for training.  The Palmetto Cluster has a scheduling system which allows users to setup `job` files called `PBS scripts` that will run in on a node in the background.  A `PBS script` should contain all the information needed to not only run your code but also set up the environment to run the code correctly.  An example of a `PBS script` is provided [here]().
+As noted above, sometime training can take hours or days (depending on the size of the dataset, and other hyper-parameters).  Therefore, this is not conducive to having an interactive session for training.  The Palmetto Cluster has a scheduling system which allows users to setup `job` files called `PBS scripts` that will run in on a node in the background.  A `PBS script` should contain all the information needed to not only run your code but also set up the environment to run the code correctly.  An example of a `PBS script` is provided [here](https://github.com/CUFCTL/DLBD/blob/master/Spring2018/src/train.pbs).  To submit this job to the Palmetto cluster, from the login node, simply run
+
+    qsub train.pbs
+
+> NOTE: You will need to edit the PBS script appropriately to match the paths to your files and data as well as modify the previous command if the script isn't in your current directory.
 
 <a name="schedule" />
 
