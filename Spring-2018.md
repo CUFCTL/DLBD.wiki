@@ -150,6 +150,7 @@ Copy the following files to the ci-models directory from [Spring2018/src](https:
 * `create_ci_tfrecords.py`
 * `utils.py`
 
+
         # Convert the data to have the correct file structure
         # From ci-models directory
         export CLASS=<your class name here>
@@ -159,33 +160,33 @@ Copy the following files to the ci-models directory from [Spring2018/src](https:
 
 This will produce a directory called CIdevkit within which will be another directory called CI2018.  Inside this directory, you can find all the images and annotations that were created for your dataset.
 
-        # Split the data into training and validation
-        # From ci-models directory
-        python create_trainval_set.py \
-            --out_path ${HOME}/ci-models/data/CIdevkit/ \
-            --train 0.75 \
-            --val 0.25
+    # Split the data into training and validation
+    # From ci-models directory
+    python create_trainval_set.py \
+        --out_path ${HOME}/ci-models/data/CIdevkit/ \
+        --train 0.75 \
+        --val 0.25
 
 This will produce a `train.txt` and a `val.txt` listing the images that will be used for training and those that will be used for validation.
 
-        # Create the TFRecords from the newly created training and validation split
-        # Create directory for tfrecords to be created in
-        mkdir ${HOME}/ci-models/tfrecords/
+    # Create the TFRecords from the newly created training and validation split
+    # Create directory for tfrecords to be created in
+    mkdir ${HOME}/ci-models/tfrecords/
 
-        # From ci-models directory
-        python create_ci_tfrecords.py \
-            --label_map_path=data/ci_label_map.pbtxt \
-            --data_dir=${HOME}/ci-models/data/CIdevkit/ \
-            --year=CI2018 \
-            --set=train \
-            --output_path=${HOME}/ci-models/tfrecords/ci_train.record
+    # From ci-models directory
+    python create_ci_tfrecords.py \
+        --label_map_path=data/ci_label_map.pbtxt \
+        --data_dir=${HOME}/ci-models/data/CIdevkit/ \
+        --year=CI2018 \
+        --set=train \
+        --output_path=${HOME}/ci-models/tfrecords/ci_train.record
 
-        python create_ci_tfrecords.py \
-            --label_map_path=data/ci_label_map.pbtxt \
-            --data_dir=${HOME}/ci-models/data/CIdevkit/ \
-            --year=CI2018 \
-            --set=val \
-            --output_path=${HOME}/ci-models/tfrecords/ci_val.record
+    python create_ci_tfrecords.py \
+        --label_map_path=data/ci_label_map.pbtxt \
+        --data_dir=${HOME}/ci-models/data/CIdevkit/ \
+        --year=CI2018 \
+        --set=val \
+        --output_path=${HOME}/ci-models/tfrecords/ci_val.record
 
 <a name="schedule" />
 
