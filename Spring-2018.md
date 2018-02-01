@@ -153,9 +153,8 @@ Copy the following files to the ci-models directory from [Spring2018/src](https:
 
         # Convert the data to have the correct file structure
         # From ci-models directory
-        export CLASS=<your class name here>
         python convert_data.py \
-            --ci_path ${HOME}/ci-models/data/${CLASS}/ \
+            --ci_path ${HOME}/ci-models/data/ \
             --out_path ${HOME}/ci-models/data/CIdevkit/ \
 
 This will produce a directory called CIdevkit within which will be another directory called CI2018.  Inside this directory, you can find all the images and annotations that were created for your dataset.
