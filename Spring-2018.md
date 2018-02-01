@@ -202,8 +202,10 @@ This will produce a `train.txt` and a `val.txt` listing the images that will be 
 
 Once you have successfully created the TF Record files, there are a few other things that you will need to configure before you are ready to train your first network.
 
-* Create a configuration file that will contain all "hyperparameters" for your training.  There are some sample configuration files provided in the `ci-models` repository that you have downloaded (located in `ci-models/research/object_detection/samples/configs/`).
-
+* Create a configuration file that will contain all "hyper-parameters" for your training.  There are some sample configuration files provided in the `ci-models` repository that you have downloaded (located in `ci-models/research/object_detection/samples/configs/`).  Located in theses there are alot of options that can be changed that will effect the outcome of your training job.  For the purposes of this tutorial, only a few changes need to be made to the configuration files:
+  * `num_classes` should be changed to `1` for this particular experiment (should match the number of classes in your dataset)
+  * Any instance of `PATH_TO_BE_CONFIGURED` for the model_checkpoint, input_path, and label_map_path (which should point to the TFRecord and .pbtxt files you created earlier in the tutorial.
+* It is recommended to use a pre-trained model to start your training instead of initializing the network with random weights.  There are many pre-trained models that are provided at [Object Detection Model Zoo](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md).  When choosing a model, make sure that you choose the model corresponding to the sample configuration file you chose to modify.  Once you download the pre-trained model, the `fine_tune_model` in the configuration file should be set to the path of this pre-trained checkpoint.
 
 
 <a name="schedule" />
