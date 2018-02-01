@@ -240,6 +240,9 @@ where ${PIPELINE_CONFIG} is the recently created configuration file and ${TRAIN_
 
 > NOTE: Training will sometime take more than a few hours, so either budget enough time to leave your terminal active or follow the instructions below to submit a non-interactive job to Palmetto for training.
 
+## Training PBS Script
+
+As noted above, sometime training can take hours or days (depending on the size of the dataset, and other hyper-parameters).  Therefore, this is not conducive to having an interactive session for training.  The Palmetto Cluster has a scheduling system which allows users to setup `job` files called `PBS scripts` that will run in on a node in the background.  A `PBS script` should contain all the information needed to not only run your code but also set up the environment to run the code correctly.  An example of a `PBS script` is provided [here]().
 
 <a name="schedule" />
 
