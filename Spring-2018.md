@@ -1,10 +1,18 @@
-Below you will find information about the projects and software used during the Spring 2018 semester of the DLBD Creative Inquiry
+Below you will find information about the projects and software used during the Spring 2018 semester of the DLBD Creative Inquiry.
 
-  * <a href="#intro">Introduction (Day 1)</a>
-  * <a href="#steps">Every Time you log into Palmetto</a>
-  * <a href="#neuralnetintro">Neural Net Intro and Datasets (Day 2)</a>
-  * <a href="#training">Introduction to Training (Day 3)</a>
-  * <a href="#schedule">Semester Schedule</a>
+| Week | Topic | Deliverable |
+|:----:|:---------------------------------:|:----------------------------------:|
+| 1 | <a href="#intro">Introduction/Semester Explanation</a> | Installation of TF API on Palmetto |
+| 2 | <a href="#neuralnetintro">Dataset Creation and Synthesis</a> | Create TFRecords for 1-class data |
+| 3 | <a href="#training">Training Overview</a> | Trained network for 1-class data |
+| 4 | Inference | Use trained models for inference |
+| 5 |  |  |
+| 6 |  |  |
+| 7 |  |  |
+| 8 |  |  |
+| 9 |  |  |
+
+* <a href="#steps">Every Time you log into Palmetto</a>
 
 <a name="intro" />
 
