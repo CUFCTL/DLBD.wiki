@@ -55,7 +55,7 @@ Create an Anaconda Environment
     source activate ci-py35
 
     # Install necessary python packages
-    pip install tensorflow-gpu
+    pip install tensorflow-gpu==1.4
     pip install jupyter
     pip install matplotlib
     pip install numpy
