@@ -155,7 +155,7 @@ Make sure your images and annotations (XML files) are in the following directory
 Copy the following files to the ci-models directory from [Spring2018/src](https://github.com/CUFCTL/DLBD/tree/master/Spring2018/src):
 
 * `convert_data.py`
-* `create_trainval.py`
+* `create_trainval_set.py`
 * `create_ci_tfrecords.py`
 * `utils.py`
 
