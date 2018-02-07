@@ -222,7 +222,7 @@ Now that you are familiar with what is needed, here are the steps to perform the
         # From ${HOME}/ci-models directory
         cp research/object_detection/samples/configs/ssd_inception_v2_coco.config data/ssd_inception_v2_coco_ci.config
         # OR
-        cp research/object_detection/samples/configs/ssd_mobilenet_v1_coco.config data/ssd_mobilenet_v1_coco_ci.convig
+        cp research/object_detection/samples/configs/ssd_mobilenet_v1_coco.config data/ssd_mobilenet_v1_coco_ci.config
 
 2. Make a directory for pre-trained models and download one of the pre-trained models from the zoo
 
