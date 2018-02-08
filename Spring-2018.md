@@ -261,3 +261,5 @@ If all goes well, in the directory from which you submitted the job, you will ha
 <a name="inference" />
 
 # Training and Inference Details
+
+[Training & Inference Presentation](https://drive.google.com/open?id=1LpdywjalD_Q-QTeq-KcLMVSilnvGUn4P "CI Training and Inference Detailed Description")
