@@ -337,4 +337,9 @@ Open this notebook and you will need to change the following parameters (in the 
 2. Run `Imports` cell and make sure there are no errors (this will import all necessary packages)
 3. Run `Env setup` cell which will allow you to use the `object_detection` code built into the Tensorflow API
 4. Run `Object detection imports` cell for loading the utilities for visualiation
-5. Edit the 'Variables` cell to point `PATH_TO_CKPT` to the `frozen_inference_graph.pb` that was created with `export_inference_graph.py`, `PATH_TO_LABELS` to the `ci_label_map.pbtxt` file that was generated with `convert_data.py`, and `NUM_CLASSES` to 1.
+5. Edit the 'Variables` cell to point `PATH_TO_CKPT` to the `frozen_inference_graph.pb` that was created with `export_inference_graph.py`, `PATH_TO_LABELS` to the `ci_label_map.pbtxt` file that was generated with `convert_data.py`, and `NUM_CLASSES` to 1. Run this cell.
+7. Skip running the `Download Model` cell as you have generated the model; there is no need to download
+6. Run `Load a (frozen) Tensorflow model into memory` which will ready your `.pb` file and load it for inference
+7. Run `Loading label map` and `Helper Code` (no changes necessary)
+8. Change `PATH_TO_TEST_IMAGES_DIR` to a path with a ~5 images that you have taken from the dataset for testing.  Make sure these images have been renamed `image{}.jpg` where `{}` is replaced by 1, 2, etc.  Run this cell.
+9.  Run the final cell, wait for a few seconds and you should see your images with a `red` bounding box where the model has found the object.
