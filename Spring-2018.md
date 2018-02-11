@@ -328,3 +328,11 @@ There you will select the following options (these can be changed; however, this
 * **Number of GPUs per chunk** - 1
 * **Walltime of notebook server** - 2hours+
 * **Queue** - workq
+
+Once logged into JupyterHub, you should be viewing your home directory (`/home/${USER}`).  Navigate into the directory `ci-models/research/object_detection/` and there should be jupyter notebook called `object_detection_tutorial.ipynb`.  This is the notebook that will allow you to run inference using your model.
+
+Open this notebook and you will need to change the following parameters (in the following cells):
+
+    1. Select the kernel corresponding to your Anaconda environment in __Kernel__ -> __Change Kernel__
+
+    2. Run `Imports` cell and make sure there are no errors (this will import all necessary packages)
