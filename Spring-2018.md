@@ -289,12 +289,12 @@ Once you have chosen a checkpoint to export (typically, the one with the largest
 
 where `pipeline_config_path` points to the `.config` file that was used for training, `trained_checkpoint` is the path to the `model.ckpt` files, and `output_directory` is where the proto graph should be written.  The following is an example on command:
 
-        # From ${HOME}/ci-models directory
-        python research/object_detection/export_inference_graph.py \
-            --input_type image_tensor \
-            --pipeline_config_path /home/${USER}/ci-models/data/ssd_mobilenet_v1_coco_ci.config \
-            --trained_checkpoint_prefix /home/${USER}ci-models/data/train_ckpts/ssd_mobilenet_v1_coco_ci/model.ckpt-200000 \
-            --output_directory trained_models/ssd_mobilenet_v1_coco_ci
+    # From ${HOME}/ci-models directory
+    python research/object_detection/export_inference_graph.py \
+        --input_type image_tensor \
+        --pipeline_config_path /home/${USER}/ci-models/data/ssd_mobilenet_v1_coco_ci.config \
+        --trained_checkpoint_prefix /home/${USER}ci-models/data/train_ckpts/ssd_mobilenet_v1_coco_ci/model.ckpt-200000 \
+        --output_directory trained_models/ssd_mobilenet_v1_coco_ci
 
 This will produce a directory called `trained_models/ssd_mobilenet_v1_coco_ci` in your `${HOME}/ci-models` directory.  Inside this directory will be a `frozen_inference_graph.pb` file containing the weights for your neural network as well as architectural and hyperparameter information (taken from the `.config` files).  You will not be able to view this file (as it's a binary file), but you can use it to run inference to see if the model was created correctly and if the model has been trained correctly.
 
@@ -304,15 +304,15 @@ Once a Tensorflow proto format file (`.pb`) has been created, it can be use it a
 
 Before logging onto Palmetto's JupyterHub, a file similar to `~/.bashrc` should be generated that will give allow you to access your Anaconda environment inside JupyterHub.  First you will need to add the correct modules to the file `~/.jhubrc`:
 
-        module add anaconda4/3.4.0     # Or whichever Anaconda you chose for installation
-        module add cuda-toolkit/8.0.44 # Or whichever CUDA version was used for installation
-        module add cuDNN/8.0v6         # Or whichever cuDNN version was used for installation
+    module add anaconda4/3.4.0     # Or whichever Anaconda you chose for installation
+    module add cuda-toolkit/8.0.44 # Or whichever CUDA version was used for installation
+    module add cuDNN/8.0v6         # Or whichever cuDNN version was used for installation
 
 and then make sure to activate the environment:
 
-        source activate ci-py35
+    source activate ci-py35
 
 With your Anaconda environment activated, you should `export the kernel` for JupyterHub to use as follows:
 
-        python -m ipykernel install --user --name ci-py35 --ci-py35 "Python (ci-py35)"
+    python -m ipykernel install --user --name ci-py35 --ci-py35 "Python (ci-py35)"
 
