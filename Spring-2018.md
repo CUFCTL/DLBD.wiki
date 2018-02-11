@@ -272,4 +272,30 @@ Once you have a completely trained network there are a few things that you will 
 
 ## Creating a frozen graph
 
+After your model has been trained, you should export it to a Tensorflow graph proto. A checkpoint will typically consist of three files:
+
+* model.ckpt-${CHECKPOINT_NUMBER}.data-00000-of-00001
+* model.ckpt-${CHECKPOINT_NUMBER}.index
+* model.ckpt-${CHECKPOINT_NUMBER}.meta
+
+Once you have chosen a checkpoint to export (typically, the one with the largest CHECKPOINT_NUMBER), you will run the following command to export the proto model (in .pb format):
+
+        # From ${HOME}/ci-models directory
+        python research/object_detection/export_inference_graph.py \
+            --input_type image_tensor \
+            --pipeline_config_path ${PIPELINE_CONFIG_PATH} \
+            --trained_checkpoint_prefix ${TRAIN_PATH} \
+            --output_directory output_inference_graph.pb
+
+where `pipeline_config_path` points to the `.config` file that was used for training, `trained_checkpoint` is the path to the `model.ckpt` files, and `output_directory` is where the proto graph should be written.  The following is an example on command:
+
+        # From ${HOME}/ci-models directory
+        python research/object_detection/export_inference_graph.py \
+            --input_type image_tensor \
+            --pipeline_config_path /home/${USER}/ci-models/data/ssd_mobilenet_v1_coco_ci.config \
+            --trained_checkpoint_prefix /home/${USER}ci-models/data/train_ckpts/ssd_mobilenet_v1_coco_ci/model.ckpt-200000 \
+            --output_directory trained_models/ssd_mobilenet_v1_coco_ci
+
+This will produce a directory called `trained_models/ssd_mobilenet_v1_coco_ci` in your `${HOME}/ci-models` directory.  Inside this directory will be a `frozen_inference_graph.pb` file containing the weights for your neural network as well as architectural and hyperparameter information (taken from the `.config` files).  You will not be able to view this file (as it's a binary file), but you can use it to run inference to see if the model was created correctly and if the model has been trained correctly.
+
 ## Using Jupyter notebook for **inference**
