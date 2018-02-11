@@ -280,12 +280,12 @@ After your model has been trained, you should export it to a Tensorflow graph pr
 
 Once you have chosen a checkpoint to export (typically, the one with the largest CHECKPOINT_NUMBER), you will run the following command to export the proto model (in .pb format):
 
-        # From ${HOME}/ci-models directory
-        python research/object_detection/export_inference_graph.py \
-            --input_type image_tensor \
-            --pipeline_config_path ${PIPELINE_CONFIG_PATH} \
-            --trained_checkpoint_prefix ${TRAIN_PATH} \
-            --output_directory output_inference_graph.pb
+    # From ${HOME}/ci-models directory
+    python research/object_detection/export_inference_graph.py \
+        --input_type image_tensor \
+        --pipeline_config_path ${PIPELINE_CONFIG_PATH} \
+        --trained_checkpoint_prefix ${TRAIN_PATH} \
+        --output_directory output_inference_graph.pb
 
 where `pipeline_config_path` points to the `.config` file that was used for training, `trained_checkpoint` is the path to the `model.ckpt` files, and `output_directory` is where the proto graph should be written.  The following is an example on command:
 
