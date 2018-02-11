@@ -5,8 +5,8 @@ Below you will find information about the projects and software used during the 
 | 1 | <a href="#intro">Introduction/Semester Explanation</a> | Installation of TF API on Palmetto |
 | 2 | <a href="#neuralnetintro">Dataset Creation and Synthesis</a> | Create TFRecords for 1-class data |
 | 3 | <a href="#training">Training Overview</a> | Trained network for 1-class data |
-| 4 | <a href="#inference">Training and Inference Details</a> | Use trained models for inference |
-| 5 |  |  |
+| 4 | <a href="#train_inf">Training and Inference Details</a> | Have .ckpt files from training ready |
+| 5 | <a href="#inference">Freeze Model/Inference Details</a> | Use frozen model for inference |
 | 6 |  |  |
 | 7 |  |  |
 | 8 |  |  |
@@ -258,8 +258,18 @@ As noted above, sometime training can take hours or days (depending on the size 
 
 If all goes well, in the directory from which you submitted the job, you will have an output file called something similar to `train_tf.o#######`.  If something goes wrong during training, you will have a file called `train_tf.e#######` that will have the error printed inside of it.
 
-<a name="inference" />
+<a name="train_inf" />
 
 # Training and Inference Details
 
 [Training & Inference Presentation](https://drive.google.com/open?id=1LpdywjalD_Q-QTeq-KcLMVSilnvGUn4P "CI Training and Inference Detailed Description")
+
+<a name="inference" />
+
+# Freeze Model/Inference Details
+
+Once you have a completely trained network there are a few things that you will have produced to be used with `evaluation (val)` and `inference`.  First in `${TRAIN_DIR}`(the same path from the training command), you will see `checkpoint`, `event`, `graph.pbtxt`, and `model.ckpt-######.{data,meta,index}`.  These files will allow you to not only view the training process, but also create a **frozen graph** to perform inference.
+
+## Creating a frozen graph
+
+## Using Jupyter notebook for **inference**
