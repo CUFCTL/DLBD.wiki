@@ -333,6 +333,8 @@ Once logged into JupyterHub, you should be viewing your home directory (`/home/$
 
 Open this notebook and you will need to change the following parameters (in the following cells):
 
-    1. Select the kernel corresponding to your Anaconda environment in __Kernel__ -> __Change Kernel__
-
-    2. Run `Imports` cell and make sure there are no errors (this will import all necessary packages)
+1. Select the kernel corresponding to your Anaconda environment in __Kernel__ -> __Change Kernel__
+2. Run `Imports` cell and make sure there are no errors (this will import all necessary packages)
+3. Run `Env setup` cell which will allow you to use the `object_detection` code built into the Tensorflow API
+4. Run `Object detection imports` cell for loading the utilities for visualiation
+5. Edit the 'Variables` cell to point `PATH_TO_CKPT` to the `frozen_inference_graph.pb` that was created with `export_inference_graph.py`, `PATH_TO_LABELS` to the `ci_label_map.pbtxt` file that was generated with `convert_data.py`, and `NUM_CLASSES` to 1.
