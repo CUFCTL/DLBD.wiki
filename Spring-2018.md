@@ -318,3 +318,4 @@ With your Anaconda environment activated, you should `export the kernel` for Jup
 
 Now, with the modules loaded into `~/.jhubrc` file and the kernel added for Jupyter to be able to access it, you are not ready to open jupyter and modify the notebook for inference.  To access Palmetto's JupyterHub, go to the following [link](https://www.palmetto.clemson.edu/jupyterhub) and after logging in and pressing the Green `Start My Server`, the following menu should come up:
 
+![](images/jupyterhub_login.png)
