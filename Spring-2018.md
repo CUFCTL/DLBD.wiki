@@ -299,3 +299,20 @@ where `pipeline_config_path` points to the `.config` file that was used for trai
 This will produce a directory called `trained_models/ssd_mobilenet_v1_coco_ci` in your `${HOME}/ci-models` directory.  Inside this directory will be a `frozen_inference_graph.pb` file containing the weights for your neural network as well as architectural and hyperparameter information (taken from the `.config` files).  You will not be able to view this file (as it's a binary file), but you can use it to run inference to see if the model was created correctly and if the model has been trained correctly.
 
 ## Using Jupyter notebook for **inference**
+
+Once a Tensorflow proto format file (`.pb`) has been created, it can be use it along with the configuration files to perform inference.  JupyterHub will be used as a web interface where Python (and other language) code can be executed.
+
+Before logging onto Palmetto's JupyterHub, a file similar to `~/.bashrc` should be generated that will give allow you to access your Anaconda environment inside JupyterHub.  First you will need to add the correct modules to the file `~/.jhubrc`:
+
+        module add anaconda4/3.4.0     # Or whichever Anaconda you chose for installation
+        module add cuda-toolkit/8.0.44 # Or whichever CUDA version was used for installation
+        module add cuDNN/8.0v6         # Or whichever cuDNN version was used for installation
+
+and then make sure to activate the environment:
+
+        source activate ci-py35
+
+With your Anaconda environment activated, you should `export the kernel` for JupyterHub to use as follows:
+
+        python -m ipykernel install --user --name ci-py35 --ci-py35 "Python (ci-py35)"
+
