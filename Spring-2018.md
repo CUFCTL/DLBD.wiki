@@ -298,6 +298,8 @@ where `pipeline_config_path` points to the `.config` file that was used for trai
 
 This will produce a directory called `trained_models/ssd_mobilenet_v1_coco_ci` in your `${HOME}/ci-models` directory.  Inside this directory will be a `frozen_inference_graph.pb` file containing the weights for your neural network as well as architectural and hyperparameter information (taken from the `.config` files).  You will not be able to view this file (as it's a binary file), but you can use it to run inference to see if the model was created correctly and if the model has been trained correctly.
 
+## Using your Anaconda environment with JupyterHub
+
 ## Using Jupyter notebook for **inference**
 
 Once a Tensorflow proto format file (`.pb`) has been created, it can be use it along with the configuration files to perform inference.  JupyterHub will be used as a web interface where Python (and other language) code can be executed.
@@ -342,4 +344,4 @@ Open this notebook and you will need to change the following parameters (in the 
 6. Run `Load a (frozen) Tensorflow model into memory` which will ready your `.pb` file and load it for inference
 7. Run `Loading label map` and `Helper Code` (no changes necessary)
 8. Change `PATH_TO_TEST_IMAGES_DIR` to a path with a ~5 images that you have taken from the dataset for testing.  Make sure these images have been renamed `image{}.jpg` where `{}` is replaced by 1, 2, etc.  Run this cell.
-9.  Run the final cell, wait for a few seconds and you should see your images with a `red` bounding box where the model has found the object.
+9.  Run the final cell, wait for a few seconds and you should see your images with a `green` bounding box where the model has found the object.
