@@ -300,10 +300,6 @@ This will produce a directory called `trained_models/ssd_mobilenet_v1_coco_ci` i
 
 ## Using your Anaconda environment with JupyterHub
 
-## Using Jupyter notebook for **inference**
-
-Once a Tensorflow proto format file (`.pb`) has been created, it can be use it along with the configuration files to perform inference.  JupyterHub will be used as a web interface where Python (and other language) code can be executed.
-
 Before logging onto Palmetto's JupyterHub, a file similar to `~/.bashrc` should be generated that will give allow you to access your Anaconda environment inside JupyterHub.  First you will need to add the correct modules to the file `~/.jhubrc`:
 
     module add anaconda4/3.4.0     # Or whichever Anaconda you chose for installation
@@ -317,6 +313,10 @@ and then make sure to activate the environment:
 With your Anaconda environment activated, you should `export the kernel` for JupyterHub to use as follows:
 
     python -m ipykernel install --user --name ci-py35 --ci-py35 "Python (ci-py35)"
+
+## Using Jupyter notebook for **inference**
+
+Once a Tensorflow proto format file (`.pb`) has been created, it can be use it along with the configuration files to perform inference.  JupyterHub will be used as a web interface where Python (and other language) code can be executed.
 
 Now, with the modules loaded into `~/.jhubrc` file and the kernel added for Jupyter to be able to access it, you are not ready to open jupyter and modify the notebook for inference.  To access Palmetto's JupyterHub, go to the following [link](https://www.palmetto.clemson.edu/jupyterhub) and after logging in and pressing the Green `Start My Server`, the following menu should come up:
 
