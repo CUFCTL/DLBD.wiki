@@ -312,7 +312,7 @@ and then make sure to activate the environment:
 
 With your Anaconda environment activated, you should `export the kernel` for JupyterHub to use as follows:
 
-    python -m ipykernel install --user --name ci-py35 --ci-py35 "Python (ci-py35)"
+    python -m ipykernel install --user --name ci-py35 --display-name "Python (ci-py35)"
 
 ## Using Jupyter notebook for **inference**
 
