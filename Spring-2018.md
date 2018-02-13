@@ -316,9 +316,7 @@ With your Anaconda environment activated, you should `export the kernel` for Jup
 
 ## Using Jupyter notebook for **inference**
 
-Once a Tensorflow proto format file (`.pb`) has been created, it can be use it along with the configuration files to perform inference.  JupyterHub will be used as a web interface where Python (and other language) code can be executed.
-
-Now, with the modules loaded into `~/.jhubrc` file and the kernel added for Jupyter to be able to access it, you are not ready to open jupyter and modify the notebook for inference.  To access Palmetto's JupyterHub, go to the following [link](https://www.palmetto.clemson.edu/jupyterhub) and after logging in and pressing the Green `Start My Server`, the following menu should come up:
+With the modules loaded into `~/.jhubrc` file, the kernel added for Jupyter to be able to access it, and a Tensorflow proto format file (`.pb`) created, you are now ready to open Jupyter and modify the notebook for inference.  To access Palmetto's JupyterHub, go to the following [link](https://www.palmetto.clemson.edu/jupyterhub) and after logging in and pressing the Green `Start My Server`, the following menu should come up:
 
 ![](images/jupyterhub_login.png)
 
