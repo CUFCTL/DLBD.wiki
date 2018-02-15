@@ -342,4 +342,5 @@ Open this notebook and you will need to change the following parameters (in the 
 6. Run `Load a (frozen) Tensorflow model into memory` which will ready your `.pb` file and load it for inference
 7. Run `Loading label map` and `Helper Code` (no changes necessary)
 8. Change `PATH_TO_TEST_IMAGES_DIR` to a path with a ~5 images that you have taken from the dataset for testing.  Make sure these images have been renamed `image{}.jpg` where `{}` is replaced by 1, 2, etc.  Run this cell.
+    > NOTE: A script is provided, [make_inf_set.py](https://github.com/CUFCTL/DLBD/blob/master/Spring2018/src/make_inf_set.py) to take random images from the dataset.
 9.  Run the final cell, wait for a few seconds and you should see your images with a `green` bounding box where the model has found the object.
