@@ -7,7 +7,7 @@ Below you will find information about the projects and software used during the 
 | 3 | <a href="#training">Training Overview</a> | Trained network for 1-class data |
 | 4 | <a href="#train_inf">Training and Inference Details</a> | Have .ckpt files from training ready |
 | 5 | <a href="#inference">Freeze Model/Inference Details</a> | Use frozen model for inference |
-| 6 |  |  |
+| 6 | <a href="#evaluation">Evaluation of Models</a> | Performance of trained model |
 | 7 |  |  |
 | 8 |  |  |
 | 9 |  |  |
@@ -344,3 +344,7 @@ Open this notebook and you will need to change the following parameters (in the 
 8. Change `PATH_TO_TEST_IMAGES_DIR` to a path with a ~5 images that you have taken from the dataset for testing.  Make sure these images have been renamed `image{}.jpg` where `{}` is replaced by 1, 2, etc.  Run this cell.
     > NOTE: A script is provided, [make_inf_set.py](https://github.com/CUFCTL/DLBD/blob/master/Spring2018/src/make_inf_set.py) to take random images from the dataset.
 9.  Run the final cell, wait for a few seconds and you should see your images with a `green` bounding box where the model has found the object.
+
+<a name="evaluation" />
+
+# Evaluation
