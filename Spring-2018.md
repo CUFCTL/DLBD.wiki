@@ -325,7 +325,7 @@ There you will select the following options (these can be changed; however, this
 * **Number of resource chunks** - 1
 * **CPU cores per chunk** - 4+
 * **Amount of memory per chunk** - 6gb+
-* **Number of GPUs per chunk** - 1
+* **Number of GPUs per chunk** - 2
 * **Walltime of notebook server** - 2hours+
 * **Queue** - workq
 
