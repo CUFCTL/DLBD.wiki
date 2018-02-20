@@ -392,6 +392,10 @@ An example of a `PBS script` is provided [here](https://github.com/CUFCTL/DLBD/b
 
 # Frequently Asked Questions
 
+**Q: I am trying to run the scripts above and a message keeps appearing saying `No module named tensorflow`.**
+
+**A:** One of two things has occurred.  Either, you have not installed Tensorflow correctly, or you are not executing the code from inside your python environment.  For the former, you will need to follow the instructions to install tensorflow-gpu in your Anaconda environment; for the latter, you will simply need to activate your Anaconda environment (i.e. `source activate ci-py35`).
+
 **Q: When submitting a training or evaluation job using a PBS script, an error message about Bad UID appears?**
 
 **A:** To submit any PBS script you will need to be on the login node.  If you have run a `qsub` command to get a node with a GPU, you will need to `exit` that node to be able to run any PBS script.
