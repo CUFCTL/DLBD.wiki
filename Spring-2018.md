@@ -348,3 +348,40 @@ Open this notebook and you will need to change the following parameters (in the 
 <a name="evaluation" />
 
 # Evaluation
+
+Evaluation is the process of taking a set of images (in this case the `validation set`) and performing inference on each one, recording the accuracy value, and then averaging over the entire set.  This is one good metric to determine if your network is performing well.  Since you have split the dataset into `training` and `validation` (i.e. `ci_train.record` and `ci_val.record`), the evaluation process will determine how well your network __generalizes__ to new data since it has not been trained on the images in the `validation` set.  The evaluation job will periodically poll the training directory for new checkpoints (if run while training occurs); otherwise, it will use the latest checkpoint as the model for inference.
+
+Depending on the Tensorflow version (and API version) that you have you may need to install the [COCO API](https://github.com/cocodataset/cocoapi) to run evaluation properly.  Just to be on the safe side, go ahead and install for all version.  The following steps will install the API on Palmetto in your home directory:
+
+    # Clone the COCO API repository
+    git clone https://github.com/cocodataset/cocoapi ${HOME}/cocoapi
+    # 'Make' the code in the repository
+    cd ${HOME}/cocoapi/PythonAPI
+    make
+    # Add the following path to your ~/.bashrc file (and source the file if necessary)
+    export PYTHONPATH=${PYTHONPATH}:${HOME}/cocoapi/PythonAPI
+
+After the COCO API has been installed and linked in the PYTHONPATH environment variable, you will need to add the following code before running evaluation (to print out the accuracy values for each class) in the file `ci-models/research/object_detection/eval.py`.
+
+```python
+import logging
+logging.basicConfig(level=logging.INFO)
+tf.logging.set_verbosity(tf.logging.INFO)
+```
+
+Now evaluation can be run with using the following python script.
+
+> NOTE: Depending on the size of your validation set, this process could take a little while
+
+    # From ci-models directory
+    python research/object_detection/eval.py \
+        --logtostderr \
+        --pipeline_config_path=${PIPELINE_CONFIG_PATH} \ # Configuration file from training
+        --checkpoint_dir=${TRAIN_DIR} \                  # Directory with training checkpoints
+        --eval_dir=${EVAL_DIR}                           # Directory where __events__ will be stored
+
+An example of a `PBS script` is provided [here](https://github.com/CUFCTL/DLBD/blob/master/Spring2018/src/eval.pbs).  This will produce a directory (specified with ${EVAL_DIR} containing `event` files which we can then view with Tensorboard.  To submit this job to the Palmetto cluster, **from the login node**, simply run
+
+    qsub eval.pbs
+
+> NOTE: You will need to edit the PBS script appropriately to match the paths to your files and data as well as modify the previous command if the script isn't in your current directory.
