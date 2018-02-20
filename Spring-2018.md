@@ -13,6 +13,7 @@ Below you will find information about the projects and software used during the 
 | 9 |  |  |
 
 * <a href="#steps">Every Time you log into Palmetto</a>
+* <a href="#faq">Frequently Asked Questions (FAQ)</a>
 
 <a name="intro" />
 
@@ -385,3 +386,12 @@ An example of a `PBS script` is provided [here](https://github.com/CUFCTL/DLBD/b
     qsub eval.pbs
 
 > NOTE: You will need to edit the PBS script appropriately to match the paths to your files and data as well as modify the previous command if the script isn't in your current directory.
+
+
+<a name="faq" />
+
+# Frequently Asked Questions
+
+*Q: When submitting a training or evaluation job using a PBS script, an error message about Bad UID appears?*
+
+*A* To submit any PBS script you will need to be on the login node.  If you have run a `qsub` command to get a node with a GPU, you will need to `exit` that node to be able to run any PBS script.
