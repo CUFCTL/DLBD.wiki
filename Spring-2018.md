@@ -387,6 +387,7 @@ An example of a `PBS script` is provided [here](https://github.com/CUFCTL/DLBD/b
 
 > NOTE: You will need to edit the PBS script appropriately to match the paths to your files and data as well as modify the previous command if the script isn't in your current directory.
 
+If all goes well, in the directory from which you submitted the job, you will have an output file called something similar to eval_tf.o#######; inside this file you will find the evaluation accuracy as well as the entire evaluation process displayed. If something goes wrong during evaluation, you will have a file called eval.e####### that will have the error printed inside of it.
 
 <a name="faq" />
 
