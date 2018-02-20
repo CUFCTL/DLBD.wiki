@@ -354,6 +354,8 @@ Evaluation is the process of taking a set of images (in this case the `validatio
 
 Depending on the Tensorflow version (and API version) that you have you may need to install the [COCO API](https://github.com/cocodataset/cocoapi) to run evaluation properly.  Just to be on the safe side, go ahead and install for all version.  The following steps will install the API on Palmetto in your home directory:
 
+    # With your Anaconda environment activated
+    pip install Cython
     # Clone the COCO API repository
     git clone https://github.com/cocodataset/cocoapi ${HOME}/cocoapi
     # 'Make' the code in the repository
