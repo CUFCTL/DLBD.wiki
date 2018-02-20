@@ -350,7 +350,7 @@ Open this notebook and you will need to change the following parameters (in the 
 
 # Evaluation
 
-Evaluation is the process of taking a set of images (in this case the `validation set`) and performing inference on each one, recording the accuracy value, and then averaging over the entire set.  This is one good metric to determine if your network is performing well.  Since you have split the dataset into `training` and `validation` (i.e. `ci_train.record` and `ci_val.record`), the evaluation process will determine how well your network __generalizes__ to new data since it has not been trained on the images in the `validation` set.  The evaluation job will periodically poll the training directory for new checkpoints (if run while training occurs); otherwise, it will use the latest checkpoint as the model for inference.
+Evaluation is the process of taking a set of images (in this case the `validation set`) and performing inference on each one, recording the accuracy value, and then averaging over the entire set.  This is one good metric to determine if your network is performing well.  Since you have split the dataset into `training` and `validation` (i.e. `ci_train.record` and `ci_val.record`), the evaluation process will determine how well your network **generalizes** to new data since it has not been trained on the images in the `validation` set.  The evaluation job will periodically poll the training directory for new checkpoints (if run while training occurs); otherwise, it will use the latest checkpoint as the model for inference.
 
 Depending on the Tensorflow version (and API version) that you have you may need to install the [COCO API](https://github.com/cocodataset/cocoapi) to run evaluation properly.  Just to be on the safe side, go ahead and install for all version.  The following steps will install the API on Palmetto in your home directory:
 
@@ -392,6 +392,6 @@ An example of a `PBS script` is provided [here](https://github.com/CUFCTL/DLBD/b
 
 # Frequently Asked Questions
 
-*Q: When submitting a training or evaluation job using a PBS script, an error message about Bad UID appears?*
+**Q: When submitting a training or evaluation job using a PBS script, an error message about Bad UID appears?**
 
-*A* To submit any PBS script you will need to be on the login node.  If you have run a `qsub` command to get a node with a GPU, you will need to `exit` that node to be able to run any PBS script.
+**A:** To submit any PBS script you will need to be on the login node.  If you have run a `qsub` command to get a node with a GPU, you will need to `exit` that node to be able to run any PBS script.
