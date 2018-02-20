@@ -400,3 +400,11 @@ If all goes well, in the directory from which you submitted the job, you will ha
 **Q: When submitting a training or evaluation job using a PBS script, an error message about Bad UID appears?**
 
 **A:** To submit any PBS script you will need to be on the login node.  If you have run a `qsub` command to get a node with a GPU, you will need to `exit` that node to be able to run any PBS script.
+
+**Q: Can I use any Anaconda, CUDA, and cuDNN version?**
+
+**A:** Depending on the version of Tensorflow and the API that you have, you may need to use a specific version.  For example, if you are using CUDA 8.0, you will need to use cuDNNv6 as well as Tensorflow 1.4.#.  If you are using CUDA 9.0, you will need to use cuDNNv7 as well as Tensorflow 1.5.#.  The Anaconda version shouldn't matter, but should match every time you run the code.  Therefore, you should stick with a single version of Anaconda, CUDA, and cuDNN (place them in your `~/.bashrc` file) so as not to run into any versioning problems.
+
+**Q: My training or evaluation job exited with an error message saying it could not find "libcuda.so".  What is the problem?**
+
+**A:** Most likely, you are not on a node that contains a GPU (i.e. the login node).  You should request a node with a GPU and then try your training or evaluation again.  Also, make sure to request 2 GPUs on a single node to make sure there are no other users with access to the hardware on that node. 
