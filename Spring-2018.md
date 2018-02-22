@@ -402,6 +402,31 @@ If all goes well, in the directory from which you submitted the job, you will ha
 
 # Assignment 1 Description
 
+For the first larger project, you will take a slightly larger dataset (i.e. 20 classes) taken from the same dataset which you were given a single class before.  The suggestion is to place the new images in a directory inside `ci-models` separate from the data for the first (1-class) project.
+
+    # Make a directory for the new data
+    mkdir ${HOME}/ci-models/dac-data
+    
+    # Navigate to this directory
+    cd ${HOME}/ci-models/dac-data
+    
+    # Download the dataset of images and labels (XML files)
+    wget http://eceftl10.ces.clemson.edu/20-class.zip
+    
+    # Unzip the 20-class dataset into this directory (should create 20-class directory)
+    unzip 20-class.zip
+    
+    # Remove the .zip file (if extracted properly)
+    rm 20-class.zip
+
+Now you are ready to work on the dataset.  The same process as before should be followed in order to create TFRecords, a `.pbtxt` file (for labels), `train.txt`, `val.txt`, etc. with a few minor modifications.
+
+First when running the `convert_data.py` script, you will need to change the `--ci_path` and the `--out_path` from what they were before so as not to overwrite the previous data.  An example is shown below:
+
+    # Convert the data to have the correct file structure
+    # From ci-models directory
+    python convert_data.py \
+
 
 <a name="faq" />
 
