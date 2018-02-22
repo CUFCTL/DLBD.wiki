@@ -7,7 +7,7 @@ Below you will find information about the projects and software used during the 
 | 3 | <a href="#training">Training Overview</a> | Trained network for 1-class data |
 | 4 | <a href="#train_inf">Training and Inference Details</a> | Have .ckpt files from training ready |
 | 5 | <a href="#inference">Freeze Model/Inference Details</a> | Use frozen model for inference |
-| 6 | <a href="#evaluation">Evaluation of Models</a>/<a href="ass1">Assignment 1</a> | Performance of trained model |
+| 6 | <a href="#evaluation">Evaluation of Models</a>/<a href="#ass1">Assignment 1</a> | Performance of trained model |
 | 7 |  |  |
 | 8 |  |  |
 | 9 |  |  |
