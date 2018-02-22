@@ -47,15 +47,15 @@ Build the Protobuf Compiler (protoc)
 
 ```bash
 
-$ mkdir ${HOME}/bin/protoc -p
-$ curl -OL https://github.com/google/protobuf/releases/download/v3.2.0/protoc-3.2.0-linux-x86_64.zip
-$ unzip protoc-3.2.0-linux-x86_64.zip -d ${HOME}/bin/protoc/
-$ rm protoc-3.2.0-linux-x86_64.zip
+mkdir ${HOME}/bin/protoc -p
+curl -OL https://github.com/google/protobuf/releases/download/v3.2.0/protoc-3.2.0-linux-x86_64.zip
+unzip protoc-3.2.0-linux-x86_64.zip -d ${HOME}/bin/protoc/
+rm protoc-3.2.0-linux-x86_64.zip
 ```
 
 Create an Anaconda Environment
 
-```bash
+```sh
 
 # Create conda environment
 conda create -n ci-py35 python=3.5 --yes
