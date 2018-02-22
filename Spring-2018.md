@@ -421,7 +421,7 @@ For the first larger project, you will take a slightly larger dataset (i.e. 20 c
 
 Now you are ready to work on the dataset.  The same process as before should be followed in order to create TFRecords, a `.pbtxt` file (for labels), `train.txt`, `val.txt`, etc. with a few minor modifications.
 
-First when running the `convert_data.py` script, you will need to change the `--ci_path` and the `--out_path` from what they were before so as not to overwrite the previous data.  If you would like for your `.pbtxt` file to be in the same directory as the CIdevkit as before (so as not to overwrite the old one), you will need to modify one line of code.  In `${HOME}/ci-models/utils.py` you will need to change `data` in like 285 to `dac-data`.  After changing this, the `.pbtxt` file should be written in the correct directory.  An example is shown below for running the convert_data script with the new paths:
+First when running the `convert_data.py` script, you will need to change the `--ci_path` and the `--out_path` from what they were before so as not to overwrite the previous data.  If you would like for your `.pbtxt` file to be in the same directory as the CIdevkit as before (so as not to overwrite the old one), you will need to modify one line of code.  In `${HOME}/ci-models/utils.py` you will need to change `data` in line 285 to `dac-data`.  After changing this, the `.pbtxt` file should be written in the correct directory.  An example is shown below for running the convert_data script with the new paths:
 
     # Convert the data to have the correct file structure
     # From ci-models directory
