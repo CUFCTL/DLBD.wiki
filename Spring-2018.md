@@ -32,6 +32,7 @@ You will be using the [Palmetto Cluster](https://www.palmetto.clemson.edu/palmet
 Retrieve a node with a GPU
 
 ```bash
+
 qsub -I -v cores=20 -l select=1:ncpus=20:mem=16gb:ngpus=2:gpu_model=k40,walltime=48:00:00
 ```
 
@@ -45,6 +46,7 @@ Add necessary modules
 Build the Protobuf Compiler (protoc)
 
 ```bash
+
 mkdir ${HOME}/bin/protoc -p
 curl -OL https://github.com/google/protobuf/releases/download/v3.2.0/protoc-3.2.0-linux-x86_64.zip
 unzip protoc-3.2.0-linux-x86_64.zip -d ${HOME}/bin/protoc/
@@ -53,21 +55,24 @@ rm protoc-3.2.0-linux-x86_64.zip
 
 Create an Anaconda Environment
 
-    # Create conda environment
-    conda create -n ci-py35 python=3.5 --yes
+```bash
 
-    # Activate the created environment
-    source activate ci-py35
+# Create conda environment
+conda create -n ci-py35 python=3.5 --yes
 
-    # Install necessary python packages
-    pip install tensorflow-gpu==1.4
-    pip install jupyter
-    pip install matplotlib
-    pip install numpy
-    pip install lxml
-    pip install Pillow
-    pip install halo
-    pip install opencv-python
+# Activate the created environment
+source activate ci-py35
+
+# Install necessary python packages
+pip install tensorflow-gpu==1.4
+pip install jupyter
+pip install matplotlib
+pip install numpy
+pip install lxml
+pip install Pillow
+pip install halo
+pip install opencv-python
+```
 
 ## Setup Tensorflow Object Detection API
 
