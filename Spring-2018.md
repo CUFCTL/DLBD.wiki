@@ -436,6 +436,28 @@ This will create the dataset (in the same way as before) inside the `dac-data/CI
 After your TFRecords (and other supporting files) have been created properly, you can continue with training using the same process as before.  Be careful to modify the `.config` file properly to let the network know you have a dataset with 20 classes now instead of 1.  The same training/evaluation process should be completed without much modification.  
 
 
+## Tensorboard
+
+During the training or evaluation process, you most likely specified a training directory (${TRAIN_DIR}) or and evaluation directory (${EVAL_DIR}).  If these processes were completed correctly, you should have some files beginning with `event.###`.  These files are generated specifically for use with [Tensorboard](https://www.tensorflow.org/programmers_guide/summaries_and_tensorboard) which you can use to visualize test images, training/evaluation loss and accuracies, and even view the "graph" or network layout that you used for training.  While on a GPU node (K20, K40, P100) and your Anaconda environment activated, simply issue the following command to activate the Tensorboard UI:
+
+    tensorboard --logdir=${LOGDIR}  # Where ${LOGDIR} is the directory with training/eval `event` files
+
+Once you do this, you will need to forward the Tensorboard port to your local machine so that you can view it in your browser.  To do this follow these steps:
+
+1. Open a new terminal
+2. SSH into Palmetto again, this time using a special syntax with port forwarding:
+    ```
+    ssh -L 16006:${NODE}.palmetto.clemson.edu:6006 ${USER}@user.palmetto.clemson.edu
+    # Replace ${NODE} with the node name where you started Tensorboard (i.e. node1234)
+    # Replace ${USER} with your Palmetto username
+    ```
+3. Open a local browser and navigate to the following URL:
+    ```
+    localhost:16006
+    ```
+
+This should show you Tensorboard now that is running on Palmetto but forwarded to port 16006 on your machine.
+
 <a name="faq" />
 
 # Frequently Asked Questions
