@@ -31,7 +31,9 @@ You will be using the [Palmetto Cluster](https://www.palmetto.clemson.edu/palmet
 
 Retrieve a node with a GPU
 
-    qsub -I -v cores=20 -l select=1:ncpus=20:mem=16gb:ngpus=2:gpu_model=k40,walltime=48:00:00
+```bash
+qsub -I -v cores=20 -l select=1:ncpus=20:mem=16gb:ngpus=2:gpu_model=k40,walltime=48:00:00
+```
 
 Add necessary modules
 
