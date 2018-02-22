@@ -55,7 +55,7 @@ rm protoc-3.2.0-linux-x86_64.zip
 
 Create an Anaconda Environment
 
-```sh
+```zsh
 
 # Create conda environment
 conda create -n ci-py35 python=3.5 --yes
