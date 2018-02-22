@@ -397,6 +397,8 @@ An example of a `PBS script` is provided [here](https://github.com/CUFCTL/DLBD/b
 
 If all goes well, in the directory from which you submitted the job, you will have an output file called something similar to eval_tf.o#######; inside this file you will find the evaluation accuracy as well as the entire evaluation process displayed. If something goes wrong during evaluation, you will have a file called eval.e####### that will have the error printed inside of it.
 
+Most likely, you will get 100% or close to 100% classification IOU meaning that you're network is 100% positive about every image that it has seen about the class; this, however, is going to be the case only with a single class dataset.  By adding more classes for the network to determine, you are adding complexity to the model.  This will result in lower accuracy values for each class (hopefully not too much lower if trained well).
+
 
 <a name="ass1" />
 
@@ -430,6 +432,8 @@ First when running the `convert_data.py` script, you will need to change the `--
         --out_path ${HOME}/ci-models/dac-data/CIdevkit/
 
 This will create the dataset (in the same way as before) inside the `dac-data/CIdevkit` directory except this time for 20 classes instead of 1 class.  For the other scripts (i.e. `create_trainval_set.py` and `create_ci_tfrecords.py`), you will need to modify the execution parameters to be consistent with where you put the data.
+
+After your TFRecords (and other supporting files) have been created properly, you can continue with training using the same process as before.  Be careful to modify the `.config` file properly to let the network know you have a dataset with 20 classes now instead of 1.  The same training/evaluation process should be completed without much modification.  
 
 
 <a name="faq" />
