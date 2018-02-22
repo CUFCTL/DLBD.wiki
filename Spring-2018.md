@@ -422,10 +422,12 @@ If all goes well, in the directory from which you submitted the job, you will ha
 **Q: I tried to 'freeze' my model and got an error involving `layout_optimizer` method not found.  What should I do?**
 
 **A:** This has been updated in the newest version of the API; however, instead of updating your API, simply remove it from the file (`exporter.py`).  Simply open `research/object_detection/exporter.py` and edit lines 71 and 72 as follows:
- 
-    # This is what these lines look like before changing
-    rewrite_options = rewriter_config_pb2.RewriterConfig(
-        layout_optimizer=rewriter_config_pb2.RewriterConfig.ON)
 
-    # Change this to the following (i.e. remove `layout_optimizer`)
-    rewrite_options = rewriter_config_pb2.RewriterConfig()
+```python
+# This is what these lines look like before changing
+rewrite_options = rewriter_config_pb2.RewriterConfig(
+    layout_optimizer=rewriter_config_pb2.RewriterConfig.ON)
+
+# Change this to the following (i.e. remove `layout_optimizer`)
+rewrite_options = rewriter_config_pb2.RewriterConfig()
+```
