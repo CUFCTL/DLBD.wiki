@@ -11,6 +11,11 @@ Below you will find information about the projects and software used during the 
 | 7 |  |  |
 | 8 |  |  |
 | 9 |  |  |
+| 10 |  |  |
+| 11 |  |  |
+| 12 |  |  |
+| 13 |  |  |
+| 14 |  |  |
 
 * <a href="#steps">Every Time you log into Palmetto</a>
 * <a href="#faq">Frequently Asked Questions (FAQ)</a>
