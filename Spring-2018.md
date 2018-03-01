@@ -8,7 +8,7 @@ Below you will find information about the projects and software used during the 
 | 4 | <a href="#train_inf">Training and Inference Details</a> | Have .ckpt files from training ready |
 | 5 | <a href="#inference">Freeze Model/Inference Details</a> | Use frozen model for inference |
 | 6 | <a href="#evaluation">Evaluation of Models</a>/<a href="#ass1">Assignment 1</a> | Performance of trained model |
-| 7 |  |  |
+| 7 | <a href="#convolution">Introduction to Convolution</a> | Continue training 20-class Networks |
 | 8 |  |  |
 | 9 |  |  |
 | 10 |  |  |
@@ -462,6 +462,14 @@ Once you do this, you will need to forward the Tensorboard port to your local ma
     ```
 
 This should show you Tensorboard now that is running on Palmetto but forwarded to port 16006 on your machine.
+
+
+<a name="convolution" />
+
+# Introduction to Convolution
+
+To introduce convolutional layers, we must first talk about convolution.  Convolution is the act of taking a "filter" and sliding it across an image.  The effect of this can be many-fold: edge detection, image sharpening, image blurring, and many more.  To learn more about convolutional filters in general, visit [Kernel Wiki](https://en.wikipedia.org/wiki/Kernel_(image_processing)).
+
 
 <a name="faq" />
 
