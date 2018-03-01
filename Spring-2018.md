@@ -516,3 +516,24 @@ rewrite_options = rewriter_config_pb2.RewriterConfig(
 # Change this to the following (i.e. remove `layout_optimizer`)
 rewrite_options = rewriter_config_pb2.RewriterConfig()
 ```
+
+**Q: I tried to run training and received the following error: `TypeError: __init__() got an unexpected keyword argument 'dct_method'`.  What should I do?**
+
+**A:** This is a mistake in the newest version of the API as they forgot to remove a command line parameter when calling a function.  Therefore in the file 'research/object_detection/data_decoders/tf_example_decoder.py` you will edit line 110 (removing the `dct_method=dct_method`) while keeping the closing parentheses and the comma as follows:
+
+```python
+# This is what these lines look like before changing
+fields.InputDataFields.image:
+    slim_example_decoder.Image(
+        image_key='image/encoded',
+        format_key='image/format',
+        channels=3,
+        dct_method=dct_method),
+
+# Change this to the following (i.e. remove dct_method argument completely)
+fields.InputDataFields.image:
+    slim_example_decoder.Image(
+        image_key='image/encoded',
+        format_key='image/format',
+        channels=3),
+```
