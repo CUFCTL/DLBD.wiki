@@ -468,9 +468,13 @@ This should show you Tensorboard now that is running on Palmetto but forwarded t
 
 # Introduction to Convolution
 
-To introduce convolutional layers, we must first talk about convolution.  Convolution is the act of taking a "filter" and sliding it across an image.  The effect of this can be many-fold: edge detection, image sharpening, image blurring, and many more.  To learn more about different convolutional filters in general, visit [Kernel Wiki](https://en.wikipedia.org/wiki/Kernel_(image_processing)).  Below you can see an animation of what a convolution is doing when slide across an image.
+The video linked [here](https://www.youtube.com/watch?v=bNb2fEVKeEo&list=PLC1qU-LWwrF64f4QKQT-Vg5Wr4qEE1Zxk&index=5) will be used for demonstration purposes for `convolution` and `convolutional layers`: 
+
+To introduce convolutional layers, we must first talk about convolution.  Convolution is the act of taking a "filter" and sliding it across an image.  The effect of this can be many-fold: edge detection, image sharpening, image blurring, and many more.  To learn more about different convolutional filters in general, visit [Kernel Wiki](https://en.wikipedia.org/wiki/Kernel_(image_processing)).  Below you can see an animation of what a convolution is doing when slide across an image, computing the sum of each pixel it overlaps with as it goes to produce the output.
 
 ![](images/convolution.gif)
+
+Up to this point, the theoretical information that we have provided has been in regards to fully connected networks.  If you remember, all neurons in a single layer are connected to all neurons in previous and subsequent layers.  However, this is very inefficient computationally.  For this reason (as well as it's implications with computer vision), the convolutional neural network was created
 
 
 <a name="faq" />
