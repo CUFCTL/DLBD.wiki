@@ -474,7 +474,9 @@ To introduce convolutional layers, we must first talk about convolution.  Convol
 
 ![](images/convolution.gif)
 
-Up to this point, the theoretical information that we have provided has been in regards to fully connected networks.  If you remember, all neurons in a single layer are connected to all neurons in previous and subsequent layers.  However, this is very inefficient computationally.  For this reason (as well as it's implications with computer vision), the convolutional neural network was created
+Up to this point, the theoretical information that we have provided has been in regards to fully connected networks.  If you remember, all neurons in a single layer are connected to all neurons in previous and subsequent layers.  However, this is very inefficient computationally.  For this reason (as well as it's implications with computer vision), the convolutional neural network was created.  The following image depicts a general architecture for a convolutional neural network:
+
+![](images/cnn_arch.jpg)
 
 
 <a name="faq" />
