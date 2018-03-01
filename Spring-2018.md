@@ -478,6 +478,10 @@ Up to this point, the theoretical information that we have provided has been in 
 
 ![](images/cnn_arch.jpg)
 
+Notice that there are what looks like *convolution filters* at each layer pointing to a single pixel in the next layer.  Typically stacks of convolutional layers are placed in a network to work as `feature extractors`, followed by a few fully connected layers that can compute probability values and determine a class prediction.  The network which everyone has been using so far as part of the training process in this CI is called [Single Shot Multibox Detector (SSD)](https://arxiv.org/pdf/1512.02325.pdf).  Below is a depiction of the SSD model.
+
+![](images/ssd_arch.png)
+
 
 <a name="faq" />
 
