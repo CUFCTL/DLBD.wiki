@@ -468,7 +468,9 @@ This should show you Tensorboard now that is running on Palmetto but forwarded t
 
 # Introduction to Convolution
 
-To introduce convolutional layers, we must first talk about convolution.  Convolution is the act of taking a "filter" and sliding it across an image.  The effect of this can be many-fold: edge detection, image sharpening, image blurring, and many more.  To learn more about convolutional filters in general, visit [Kernel Wiki](https://en.wikipedia.org/wiki/Kernel_(image_processing)).
+To introduce convolutional layers, we must first talk about convolution.  Convolution is the act of taking a "filter" and sliding it across an image.  The effect of this can be many-fold: edge detection, image sharpening, image blurring, and many more.  To learn more about different convolutional filters in general, visit [Kernel Wiki](https://en.wikipedia.org/wiki/Kernel_(image_processing)).  Below you can see an animation of what a convolution is doing when slide across an image.
+
+![](images/convolution.gif)
 
 
 <a name="faq" />
