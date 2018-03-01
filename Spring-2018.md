@@ -482,6 +482,7 @@ Notice that there are what looks like *convolution filters* at each layer pointi
 
 ![](images/ssd_arch.png)
 
+As you can see, this network is made up almost solely of convolutional layers that perform feature extraction at different aspect ratios an provide those to the output.  For now, you can think of the detection layers and non-maximal suppression layers as fully-connected layers which produce the desired output.
 
 <a name="faq" />
 
