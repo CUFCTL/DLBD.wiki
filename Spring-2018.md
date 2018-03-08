@@ -584,6 +584,14 @@ This architecture was built so as to be able to find many different objects with
 
 ![](images/ssd_grid.png)
 
+The way the SSD network works (in a general sense) is as follows:
+
+1. Images are separated into grids
+2. A set of preset anchors is defined
+3. Present anchors are used in each cell to determine probabilities of objects
+
+Notice that in the above image, there are 5 different aspect ratio boxes that are generated for a given image cell.  These aspect ratios in each cell each have a probability associated with them (the chances of their being an object inside that box).  Based on the dataset, these aspect ratios can be changed to be able to locate smaller and larger objects.  A set of the initial aspect ratios can be found in the configuration files that were used for training.
+
 <a name="faq" />
 
 # Frequently Asked Questions
