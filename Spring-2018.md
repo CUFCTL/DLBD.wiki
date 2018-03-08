@@ -498,11 +498,21 @@ There are two (possibly more) ways that a network can be made to perform *better
 * Make the network perform inference faster
 * Make the network perform more accurately  
 
-To make networks that perform inference faster (typically, this also causes accuracy to decrease) the size of the network must be decreased.  This can be done through pruning, removing entire layers, and a few other methods.  A good visualization of what a smaller network would look like is below.
+To make networks that perform inference faster (typically, this also causes accuracy to decrease) the size of the network must be decreased.  This can be done through pruning, removing entire layers, and a few other methods.  A good visualization of what a smaller network would look like is below.  As networks get larger, there are more matrix multiplications that must be computed; this in turn will cause a slower inference time.
 
 ![](images/cnn-comparison.png)
 
-For now we will stick to the original architecture; instead we will 
+However, for now we will stick to the original architecture; instead we will be modifying training hyper-parameters that will allow the network to become more accurate.  A few of the available hyper-parameters that are available with the SSD-Inception networks that you have been training include:
+
+* epochs/training steps
+* batch size
+* learning rate
+* learning rate strategy
+* momentum
+* weight_decay
+* SSD anchor boxes
+
+
 
 
 <a name="faq" />
