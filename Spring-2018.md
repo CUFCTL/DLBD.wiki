@@ -9,13 +9,14 @@ Below you will find information about the projects and software used during the 
 | 5 | <a href="#inference">Freeze Model/Inference Details</a> | Use frozen model for inference |
 | 6 | <a href="#evaluation">Evaluation of Models</a>/<a href="#ass1">Assignment 1</a> | Performance of trained model |
 | 7 | <a href="#convolution">Introduction to Convolution</a> | Continue training 20-class Networks |
-| 8 |  |  |
+| 8 | <a href="#optimization">Optimization Techniques</a> | Try Different Hyperparameters w/ Training |
 | 9 |  |  |
-| 10 |  |  |
+| 10 | **Spring Break** | **Spring Break** |
 | 11 |  |  |
 | 12 |  |  |
 | 13 |  |  |
 | 14 |  |  |
+| 15 | <a href="wrapup">CI Wrap-up</a> | Final Report Due (Apr. 27) |
 
 * <a href="#steps">Every Time you log into Palmetto</a>
 * <a href="#faq">Frequently Asked Questions (FAQ)</a>
@@ -474,7 +475,34 @@ To introduce convolutional layers, we must first talk about convolution.  Convol
 
 ![](images/convolution.gif)
 
-Up to this point, the theoretical information that we have provided has been in regards to fully connected networks.  If you remember, all neurons in a single layer are connected to all neurons in previous and subsequent layers.  However, this is very inefficient computationally.  For this reason (as well as it's implications with computer vision), the convolutional neural network was created
+Up to this point, the theoretical information that we have provided has been in regards to fully connected networks.  If you remember, all neurons in a single layer are connected to all neurons in previous and subsequent layers.  However, for larger image sizes, this becomes very computationally expensive very quickly.  For this reason (as well as it's implications with computer vision), the convolutional neural network was created.  The following image depicts a general architecture for a convolutional neural network:
+
+![](images/cnn_arch.jpg)
+
+Notice that there are what looks like *convolution filters* at each layer pointing to a single pixel in the next layer.  Typically stacks of convolutional layers are placed in a network to work as `feature extractors`, followed by a few fully connected layers that can compute probability values and determine a class prediction.  The network which everyone has been using so far as part of the training process in this CI is called [Single Shot Multibox Detector (SSD)](https://arxiv.org/pdf/1512.02325.pdf).  Below is a depiction of the SSD model.
+
+![](images/ssd_arch.png)
+
+As you can see, this network is made up almost solely of convolutional layers that perform feature extraction at different aspect ratios an provide those to the output.  For now, you can think of the detection layers and non-maximal suppression layers as fully-connected layers which produce the desired output.
+
+
+
+<a name="optimization" />
+
+# Optimization Techniques
+
+Now that we have talked about fully-connected networks and convolutional networks as well as gone through the processes of creating data, training a network, and evaluating a network, how do we make these networks better?  And what do we mean by *better*?
+
+There are two (possibly more) ways that a network can be made to perform *better*:
+
+* Make the network perform inference faster
+* Make the network perform more accurately  
+
+To make networks that perform inference faster (typically, this also causes accuracy to decrease) the size of the network must be decreased.  This can be done through pruning, removing entire layers, and a few other methods.  A good visualization of what a smaller network would look like is below.
+
+
+
+For now we will stick to the original architecture; instead we will 
 
 
 <a name="faq" />
@@ -508,4 +536,25 @@ rewrite_options = rewriter_config_pb2.RewriterConfig(
 
 # Change this to the following (i.e. remove `layout_optimizer`)
 rewrite_options = rewriter_config_pb2.RewriterConfig()
+```
+
+**Q: I tried to run training and received the following error: `TypeError: __init__() got an unexpected keyword argument 'dct_method'`.  What should I do?**
+
+**A:** This is a mistake in the newest version of the API as they forgot to remove a command line parameter when calling a function.  Therefore in the file 'research/object_detection/data_decoders/tf_example_decoder.py` you will edit line 110 (removing the `dct_method=dct_method`) while keeping the closing parentheses and the comma as follows:
+
+```python
+# This is what these lines look like before changing
+fields.InputDataFields.image:
+    slim_example_decoder.Image(
+        image_key='image/encoded',
+        format_key='image/format',
+        channels=3,
+        dct_method=dct_method),
+
+# Change this to the following (i.e. remove dct_method argument completely)
+fields.InputDataFields.image:
+    slim_example_decoder.Image(
+        image_key='image/encoded',
+        format_key='image/format',
+        channels=3),
 ```
