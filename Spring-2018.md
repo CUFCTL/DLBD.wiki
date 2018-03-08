@@ -567,13 +567,11 @@ Lastly, when determining learning rates, network developers tend to use a strate
 
 <a name="momentum" />
 
-### Momentum and Weight Decay
+### Momentum
 
 **Momentum** simply adds a fraction of an update to the current one when you are performing the *weight update*.  For example, if your weight updates are always following a single path to the minimum the the momentum term of your *optimization* equation will help get to the solution a little faster.  You can imagine with a high learning rate and a momentum, you will most likely overshoot the optimal solution.  Therefore, lower learning rates are typically used with momentum values.  You can see that in the middle plot in the below figure it takes more steps without momentum than with momentum (in the right plot).
 
 ![](images/momentum.jpg)
-
-**Weight decay**
 
 <a name="anchors" />
 
