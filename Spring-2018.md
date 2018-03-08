@@ -485,6 +485,14 @@ Notice that there are what looks like *convolution filters* at each layer pointi
 
 As you can see, this network is made up almost solely of convolutional layers that perform feature extraction at different aspect ratios an provide those to the output.  For now, you can think of the detection layers and non-maximal suppression layers as fully-connected layers which produce the desired output.
 
+
+
+<a name="Optimization" />
+
+
+
+
+
 <a name="faq" />
 
 # Frequently Asked Questions
