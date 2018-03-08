@@ -524,7 +524,7 @@ For example, let's say there are 1000 trainings sample in your training set and 
 
 The following image shows the difference in convergence on a solution with differing batch sizes (Red represents a batch size of 1, Green represents a slightly larger batch size, and Blue represents a large batch size):
 
-
+![](images/batch_size.png)
 
 
 
