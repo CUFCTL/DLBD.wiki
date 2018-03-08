@@ -509,7 +509,7 @@ However, for now we will stick to the original architecture; instead we will be 
 * <a href="#lr">learning rate</a>
 * <a href="#lrs">learning rate strategy</a>
 * <a href="#momentum">momentum</a>
-* <a href="#wd">weight_decay</a>
+* <a href="#wd">weight decay</a>
 * <a href="#anchors">SSD anchor boxes</a>
 
 
