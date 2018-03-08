@@ -564,7 +564,7 @@ Lastly, when determining learning rates, network developers tend to use a strate
 
 **Learning rate strategy** can be defined as the shape of the learning rate curve (typically, as mentioned before, from higher learning rate to lower learning rate).  There are two typical learning rate strategies that are used for training: step and exponential.  Examples of each of these can be seen below.  Depending on your training task, exponential or step could perform better (depending on the error space for the optimization function).
 
-<img src="images/step_lr.jpeg" width="350"/> <img src="images/exp_lr.jpeg" width="350"/>
+<img src="images/step_lr.jpeg" width="325"/> <img src="images/exp_lr.jpeg" width="325"/>
 
 <a name="momentum" />
 
