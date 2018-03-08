@@ -9,7 +9,7 @@ Below you will find information about the projects and software used during the 
 | 5 | <a href="#inference">Freeze Model/Inference Details</a> | Use frozen model for inference |
 | 6 | <a href="#evaluation">Evaluation of Models</a>/<a href="#ass1">Assignment 1</a> | Performance of trained model |
 | 7 | <a href="#convolution">Introduction to Convolution</a> | Continue training 20-class Networks |
-| 8 |  |  |
+| 8 | <a href="#optimization">Optimization Techniques</a> | Complete training/ Try Different Hyperparameters |
 | 9 |  |  |
 | 10 |  |  |
 | 11 |  |  |
