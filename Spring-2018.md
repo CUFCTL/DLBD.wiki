@@ -548,9 +548,9 @@ Notice that the accuracy on the training set either keeps increasing or remains 
 
 ### Learning Rate
 
-**Learning rate** determines how drastic changes are made to the weights of a network to try and drive it to a particular solution.  Higher learning rates could potentially get your network to a solution quicker; however, there is always the change with higher learning rates that the network overshoots the optimal solution (this can be seen in the figure below:
+**Learning rate** determines how drastic changes are made to the weights of a network to try and drive it to a particular solution.  Higher learning rates could potentially get your network to a solution quicker; however, there is always the change with higher learning rates that the network overshoots the optimal solution. Conversely, lower learning rates do not have as high a potential to overshoot a solution; however, they may have problems when local minima are involved.  If the learning rate is too low, it will not be able to escape a local minima and the accuracy will not be changed.  The figure below illustrates a learning rate that is too high on the left and too low on the right.
 
-
+![](images/learning_rate1.png)
 
 <a name="lrs" />
 
