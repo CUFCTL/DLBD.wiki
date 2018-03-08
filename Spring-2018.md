@@ -508,7 +508,7 @@ However, for now we will stick to the original architecture; instead we will be 
 * <a href="#epochs">epochs/training steps</a>
 * <a href="#lr">learning rate</a>
 * <a href="#lrs">learning rate strategy</a>
-* <a href="#momentum">momentum and weight decay</a>
+* <a href="#momentum">momentum</a>
 * <a href="#anchors">SSD anchor boxes</a>
 
 <a name="bs" />
@@ -576,9 +576,13 @@ Lastly, when determining learning rates, network developers tend to use a strate
 <a name="anchors" />
 
 ### SSD BBox Anchors
+The networks that you have been training up to this point have all been based on the SSD architecture (shown below again):
 
+![](images/ssd_arch.png)
 
+This architecture was built so as to be able to find many different objects with different aspect ratios in the image.  For example, you should be able to detect both small and large objects with the same network.  This is done through what are called `anchor boxes`.
 
+![](images/ssd_grid.png)
 
 <a name="faq" />
 
