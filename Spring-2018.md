@@ -556,6 +556,8 @@ As we are trying to optimize the loss function when we are training a neural net
 
 ![](images/learning_rate2.jpeg)
 
+Lastly, when determining learning rates, network developers tend to use a strategy where the learning rate decreases over the training process.  In effect, this will explore the error space with larger steps at the beginning of training, but once training has been going for a while, a lower learning rate is used to hone in on a solution.
+
 <a name="lrs" />
 
 ### Learning Rate Strategy
