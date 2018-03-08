@@ -11,7 +11,7 @@ Below you will find information about the projects and software used during the 
 | 7 | <a href="#convolution">Introduction to Convolution</a> | Continue training 20-class Networks |
 | 8 | <a href="#optimization">Optimization Techniques</a> | Try Different Hyperparameters w/ Training |
 | 9 |  |  |
-| 10 <td colspan=2>**Spring Break** |
+| 10 | **Spring Break** |  |
 | 11 |  |  |
 | 12 |  |  |
 | 13 |  |  |
