@@ -504,22 +504,35 @@ To make networks that perform inference faster (typically, this also causes accu
 
 However, for now we will stick to the original architecture; instead we will be modifying training hyper-parameters that will allow the network to become more accurate.  A few of the available hyper-parameters that are available with the SSD-Inception networks that you have been training include:
 
-* <a href="#epochs">epochs/training steps</a>
 * <a href="#bs">batch size<a/>
+* <a href="#epochs">epochs/training steps</a>
 * <a href="#lr">learning rate</a>
 * <a href="#lrs">learning rate strategy</a>
 * <a href="#momentum">momentum</a>
 * <a href="#wd">weight decay</a>
 * <a href="#anchors">SSD anchor boxes</a>
 
+<a name="bs" />
+
+### Batch Size
+
+If you check out the config file that you used for training, there is a parameter in the `train_config` section called `batch_size`.  **Batch size** defines the number of samples that is propagated through the network before a weight update is made (i.e. backpropagation).
+
+For example, let's say there are 1000 trainings sample in your training set and you have a `batch_size` that is set to 50.  During the process of training, the first 50 samples from the training set are pushed through the network, errors for each sample are calculated, and the weights of the network are updated based on a combination of all the errors.  Next the second set of 50 samples are used with the same process until all samples in the training set have been exhausted.
+
+> NOTE: Lower `batch_size` requires less memory so with a GPU with less memory, a lower `batch_size` is necessary.  However, smaller batch sizes will typically have a less accurate estimate of the gradient meaning that it will take longer to train a network.
+
+The following image shows the difference in convergence on a solution with differing batch sizes (Red represents a batch size of 1, Green represents a slightly larger batch size, and Blue represents a large batch size):
+
+
+
+
 
 <a name="epochs" />
 
 ### Epochs \& Training Steps
 
-<a name="bs" />
-
-### Batch Size
+When determining how many long a network should be trained, two terms get thrown around: steps/iterations and epochs.  
 
 <a name="lr" />
 
