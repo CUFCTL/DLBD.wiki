@@ -487,7 +487,7 @@ As you can see, this network is made up almost solely of convolutional layers th
 
 
 
-<a name="Optimization" />
+<a name="optimization" />
 
 # Optimization Techniques
 
