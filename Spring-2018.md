@@ -11,11 +11,12 @@ Below you will find information about the projects and software used during the 
 | 7 | <a href="#convolution">Introduction to Convolution</a> | Continue training 20-class Networks |
 | 8 | <a href="#optimization">Optimization Techniques</a> | Try Different Hyperparameters w/ Training |
 | 9 |  |  |
-| 10 |  |  |
+| 10 | **Spring Break** | **Spring Break** |
 | 11 |  |  |
 | 12 |  |  |
 | 13 |  |  |
 | 14 |  |  |
+| 15 | <a href="wrapup">CI Wrap-up</a> | Final Report Due (Apr. 27) |
 
 * <a href="#steps">Every Time you log into Palmetto</a>
 * <a href="#faq">Frequently Asked Questions (FAQ)</a>
