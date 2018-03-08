@@ -504,13 +504,42 @@ To make networks that perform inference faster (typically, this also causes accu
 
 However, for now we will stick to the original architecture; instead we will be modifying training hyper-parameters that will allow the network to become more accurate.  A few of the available hyper-parameters that are available with the SSD-Inception networks that you have been training include:
 
-* epochs/training steps
-* batch size
-* learning rate
-* learning rate strategy
-* momentum
-* weight_decay
-* SSD anchor boxes
+* <a href="#epochs">epochs/training steps</a>
+* <a href="#bs">batch size<a/>
+* <a href="#lr">learning rate</a>
+* <a href="#lrs">learning rate strategy</a>
+* <a href="#momentum">momentum</a>
+* <a href="#wd">weight_decay</a>
+* <a href="#anchors">SSD anchor boxes</a>
+
+
+<a name="epochs" />
+
+### Epochs \& Training Steps
+
+<a name="bs" />
+
+### Batch Size
+
+<a name="lr" />
+
+### Learning Rate
+
+<a name="lrs" />
+
+### Learning Rate Strategy
+
+<a name="momentum" />
+
+### Momentum
+
+<a name="wd" />
+
+### Weight Decay
+
+<a name="anchors" />
+
+### SSD BBox Anchors
 
 
 
