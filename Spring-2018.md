@@ -493,6 +493,11 @@ As you can see, this network is made up almost solely of convolutional layers th
 
 Now that we have talked about fully-connected networks and convolutional networks as well as gone through the processes of creating data, training a network, and evaluating a network, how do we make these networks better?  And what do we mean by *better*?
 
+There are two (possibly more) ways that a network can be made to perform *better*:
+
+* Make the network perform inference faster
+* Make the network perform more accurately  
+
 
 
 <a name="faq" />
