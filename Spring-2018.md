@@ -508,8 +508,7 @@ However, for now we will stick to the original architecture; instead we will be 
 * <a href="#epochs">epochs/training steps</a>
 * <a href="#lr">learning rate</a>
 * <a href="#lrs">learning rate strategy</a>
-* <a href="#momentum">momentum</a>
-* <a href="#wd">weight decay</a>
+* <a href="#momentum">momentum and weight decay</a>
 * <a href="#anchors">SSD anchor boxes</a>
 
 <a name="bs" />
@@ -568,11 +567,11 @@ Lastly, when determining learning rates, network developers tend to use a strate
 
 <a name="momentum" />
 
-### Momentum
+### Momentum and Weight Decay
 
-<a name="wd" />
+**Momentum** simply adds a fraction of an update to the current one when you are performing the *weight update*.  For example, if your weight updates are always following a single path 
 
-### Weight Decay
+Momentum simply adds a fraction m of the previous weight update to the current one. When the gradient keeps pointing in the same direction, this will increase the size of the steps taken towards the minimum. It is otherefore often necessary to reduce the global learning rate µ when using a lot of momentum (m close to 1). If you combine a high learning rate with a lot of momentum, you will rush past the minimum with huge steps!
 
 <a name="anchors" />
 
