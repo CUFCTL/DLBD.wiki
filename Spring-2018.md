@@ -498,6 +498,11 @@ There are two (possibly more) ways that a network can be made to perform *better
 * Make the network perform inference faster
 * Make the network perform more accurately  
 
+To make networks that perform inference faster (typically, this also causes accuracy to decrease) the size of the network must be decreased.  This can be done through pruning, removing entire layers, and a few other methods.  A good visualization of what a smaller network would look like is below.
+
+
+
+For now we will stick to the original architecture; instead we will 
 
 
 <a name="faq" />
