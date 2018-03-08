@@ -552,6 +552,10 @@ Notice that the accuracy on the training set either keeps increasing or remains 
 
 ![](images/learning_rate1.png)
 
+As we are trying to optimize the loss function when we are training a neural network, we can show the effects of different learning rates.  With learning rates that are too high, loss values tend to increase rather than decrease which learning rates that are too high lead to a non-optimal solution.  The figure below illustrates loss values based on different learning rates.
+
+![](images/learning_rate2.jpg)
+
 <a name="lrs" />
 
 ### Learning Rate Strategy
