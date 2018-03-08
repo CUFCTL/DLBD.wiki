@@ -542,6 +542,8 @@ You may be inclined to think that just adding more steps will lead to better acc
 
 ![](images/overfitting.png)
 
+Notice that the accuracy on the training set either keeps increasing or remains constant; however the `testing` or `validation` set accuracy (after a point) starts to decrease.  This happens whenever you train your network for too long.  What begins to happen is the network starts to **memorize** the training set rather than learning useful information about the data that can be used to generalize to the `validation` set.  Finding that tradeoff point requires running `validation` at certain points throughout training to make sure you are not overfitting to the training data.
+
 <a name="lr" />
 
 ### Learning Rate
