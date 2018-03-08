@@ -540,7 +540,7 @@ When determining how many long a network should be trained, two terms get thrown
 
 You may be inclined to think that just adding more steps will lead to better accuracy.  However, there is a sweet spot where your network is trained and can not learn anymore information.  The following image illustrates what happens with the process of **overtraining** or **overfitting**:
 
-
+![](images/overfitting.png)
 
 <a name="lr" />
 
