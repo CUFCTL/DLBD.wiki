@@ -522,17 +522,25 @@ For example, let's say there are 1000 trainings sample in your training set and 
 
 > NOTE: Lower `batch_size` requires less memory so with a GPU with less memory, a lower `batch_size` is necessary.  However, smaller batch sizes will typically have a less accurate estimate of the gradient meaning that it will take longer to train a network.
 
-The following image shows the difference in convergence on a solution with differing batch sizes (<span style="color:red">Red text</span> represents a batch size of 1, Green represents a slightly larger batch size, and Blue represents a large batch size):
+The following image shows the difference in convergence on a solution with differing batch sizes (Red represents a batch size of 1, Green represents a slightly larger batch size, and Blue represents a large batch size):
 
 ![](images/batch_size.png)
-
-
 
 <a name="epochs" />
 
 ### Epochs \& Training Steps
 
 When determining how many long a network should be trained, two terms get thrown around: steps/iterations and epochs.  
+
+**Steps/Iterations** are an pass through a single batch of data.  For example, if you have a `batch_size` of 25, 25 images will be passed through the network and weight updates will occur; this constitutes a **step** or **iteration**.
+
+**Epochs** on the other hand, is a pass through the entire training set.  For example, if you have a 'batch_size` of 25 and a training dataset with 1000 images, 1 **epoch** will perform 40 **iterations** of the weight update process.  Depending on the framework you are using, configuration files could ask for iterations/steps or epochs for which you would like to train.
+
+> NOTE: Be careful with the different in these as 1000 iterations is much different than 1000 epochs.
+
+You may be inclined to think that just adding more steps will lead to better accuracy.  However, there is a sweet spot where your network is trained and can not learn anymore information.  The following image illustrates what happens with the process of **overtraining** or **overfitting**:
+
+
 
 <a name="lr" />
 
