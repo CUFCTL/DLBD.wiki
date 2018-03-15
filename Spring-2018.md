@@ -378,11 +378,11 @@ tf.logging.set_verbosity(tf.logging.INFO)
 
 By default, `evaluation` is run 10 times during the process (this is just incase you are running evaluation during training).  Since we are running evaluation only once on the final trained model, we only want it to try and run once.  Therefore, you should edit the configuration file to reflect this (i.e. edit `data/ssd_inception...`) in the following way:
 
+> **NOTE: The `-` means to delete the code whereas the `+` means to add the code.**
+
     # In `eval_config`
     - max_evals: 10
     + max_evals: 1
-
-> NOTE: The `-` means to delete the code whereas the `+` means to add the code.
 
 Now evaluation can be run with using the following python script.
 
