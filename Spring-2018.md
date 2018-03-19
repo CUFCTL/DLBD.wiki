@@ -10,7 +10,7 @@ Below you will find information about the projects and software used during the 
 | 6 | <a href="#evaluation">Evaluation of Models</a>/<a href="#ass1">Assignment 1</a> | Performance of trained model |
 | 7 | <a href="#convolution">Introduction to Convolution</a> | Continue training 20-class Networks |
 | 8 | <a href="#optimization">Optimization Techniques</a> | Try Different Hyperparameters w/ Training |
-| 9 |  |  |
+| 9 | <a href="#qwiklab">Qwiklab Introduction</a> | Object Detection Qwiklab Notebook |
 | 10 | **Spring Break** | **Spring Break** |
 | 11 |  |  |
 | 12 |  |  |
@@ -591,6 +591,10 @@ The way the SSD network works (in a general sense) is as follows:
 3. Present anchors are used in each cell to determine probabilities of objects
 
 Notice that in the above image, there are 5 different aspect ratio boxes that are generated for a given image cell.  These aspect ratios in each cell each have a probability associated with them (the chances of their being an object inside that box).  Based on the dataset, these aspect ratios can be changed to be able to locate smaller and larger objects.  A set of the initial aspect ratios can be found in the configuration files that were used for training.
+
+<a name="qwiklab" />
+
+# Qwiklab Jupyter Notebooks
 
 <a name="faq" />
 
