@@ -597,6 +597,26 @@ Notice that in the above image, there are 5 different aspect ratio boxes that ar
 # Qwiklab Jupyter Notebooks
 
 
+<a name="final" />
+
+# Final Project
+
+For the final project for this CI, you will choose a dataset and then explore the different models that are available with the [Tensorflow Object Detection API](https://github.com/tensorflow/models/blob/master/research/object_detection/g3doc/detection_model_zoo.md).  Make sure to note that there are many different models available for training (i.e. Faster RCNN, SSD-Mobilenet, SSD-Inception, RFCN, etc.).  A suggestion for the final project would be to choose a dataset and test a number of different network architectures (i.e. SSD-Mobilenet vs. SSD-Inception) and report the accuracy of each of the models.  By using some of the concepts discussed in the presentations this semester, you should be able to run a few experiments with differing hyperparamaters (i.e. learning rate, decay, batch size, etc.) to try and gain the most performance out of the model as possible.
+
+Since we have been delving into object detection, you should choose a dataset which contains labels for an object detection task.  A few are give in the following list:
+
+* COCO: [link](http://cocodataset.org/#home)
+* KITTI: [link](http://www.cvlibs.net/datasets/kitti/eval_object.php]
+* DOTA (Aerial Drone Footage): [link](http://captain.whu.edu.cn/DOTAweb/)
+* Cityscapes: [link](https://www.cityscapes-dataset.com/)
+* VIVA (Traffic Sign Detection): [link](http://cvrr.ucsd.edu/vivachallenge/index.php/signs/sign-detection/)
+
+The preceding datasets are well know detection datasets that can be used for this project.  Some include normal everyday objects while others include road signs and other autonomous vehicle related objects.
+
+For the final assignment you will choose one of these dataset, and train and evaluate multiple networks to determine the best fit for the dataset.  This means that you can train both the SSD Inception and SSD Mobilenet models and see which one performs the best (both in inference time and inference accuracy).
+
+> NOTE: Depending on the dataset you choose, you may need to convert the labels into VOC format (or KITTI format) to make sure that you are able to use the TFRecord creator for your data.  If you are unable to create your TFRecords, please feel free to come and ask any questions and we can point you in the right direction for converting your data to the right format.
+
 <a name="wrapup" />
 
 # Semester Wrapup
