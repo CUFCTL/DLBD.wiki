@@ -12,7 +12,7 @@ Below you will find information about the projects and software used during the 
 | 8 | <a href="#optimization">Optimization Techniques</a> | Try Different Hyperparameters w/ Training |
 | 9 | <a href="#qwiklab">Qwiklab Introduction</a> | Object Detection Qwiklab Notebook |
 | 10 | **Spring Break** | **Spring Break** |
-| 11 |  |  |
+| 11 | Working Week | 20-Class Detection/Qwiklab |
 | 12 |  |  |
 | 13 |  |  |
 | 14 |  |  |
