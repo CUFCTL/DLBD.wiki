@@ -13,7 +13,7 @@ Below you will find information about the projects and software used during the 
 | 9 | <a href="#qwiklab">Qwiklab Introduction</a> | Object Detection Qwiklab Notebook |
 | 10 | **Spring Break** | **Spring Break** |
 | 11 | Working Week | 20-Class Detection/Qwiklab |
-| 12 | <a href="#final">Final Project</a> | 20-class Evaluation/Start Final Project |
+| 12 | <a href="#final">Final Project Assignment</a> | 20-class Evaluation/Start Final Project |
 | 13 |  |  |
 | 14 |  |  |
 | 15 | <a href="wrapup">CI Wrap-up</a> | Final Report Due (Apr. 27) |
