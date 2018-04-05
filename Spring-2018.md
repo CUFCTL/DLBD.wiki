@@ -606,7 +606,7 @@ For the final project for this CI, you will choose a dataset and then explore th
 Since we have been delving into object detection, you should choose a dataset which contains labels for an object detection task.  A few are give in the following list:
 
 * COCO: [link](http://cocodataset.org/#home)
-* KITTI: [link](http://www.cvlibs.net/datasets/kitti/eval_object.php]
+* KITTI: [link](http://www.cvlibs.net/datasets/kitti/eval_object.php)
 * DOTA (Aerial Drone Footage): [link](http://captain.whu.edu.cn/DOTAweb/)
 * Cityscapes: [link](https://www.cityscapes-dataset.com/)
 * VIVA (Traffic Sign Detection): [link](http://cvrr.ucsd.edu/vivachallenge/index.php/signs/sign-detection/)
