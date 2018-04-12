@@ -610,6 +610,8 @@ Since we have been delving into object detection, you should choose a dataset wh
 * DOTA (Aerial Drone Footage): [link](http://captain.whu.edu.cn/DOTAweb/)
 * VIVA (Traffic Sign Detection): [link](http://cvrr.ucsd.edu/vivachallenge/index.php/signs/sign-detection/)
 
+Some other datasets can be found [here](https://en.wikipedia.org/wiki/List_of_datasets_for_machine_learning_research#Object_detection_and_recognition) and [here](http://deeplearning.net/datasets/)
+
 The preceding datasets are well know detection datasets that can be used for this project.  Some include normal everyday objects while others include road signs and other autonomous vehicle related objects.
 
 For the final assignment you will choose one of these dataset, and train and evaluate multiple networks to determine the best fit for the dataset.  This means that you can train both the SSD Inception and SSD Mobilenet models and see which one performs the best (both in inference time and inference accuracy).
