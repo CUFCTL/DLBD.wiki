@@ -608,7 +608,6 @@ Since we have been delving into object detection, you should choose a dataset wh
 * COCO: [link](http://cocodataset.org/#home)
 * KITTI: [link](http://www.cvlibs.net/datasets/kitti/eval_object.php)
 * DOTA (Aerial Drone Footage): [link](http://captain.whu.edu.cn/DOTAweb/)
-* Cityscapes: [link](https://www.cityscapes-dataset.com/)
 * VIVA (Traffic Sign Detection): [link](http://cvrr.ucsd.edu/vivachallenge/index.php/signs/sign-detection/)
 
 The preceding datasets are well know detection datasets that can be used for this project.  Some include normal everyday objects while others include road signs and other autonomous vehicle related objects.
