@@ -16,7 +16,7 @@ Below you will find information about the projects and software used during the 
 | 12 | <a href="#final">Final Project Assignment</a> | 20-class Evaluation/Start Final Project |
 | 13 | Working Week | Chosen Dataset/Created TFRecords/Begin Training |
 | 14 | <a href="#latex">Latex Introduction | Continue project/Begin report |
-| 15 | <a href="wrapup">CI Wrap-up</a> | Final Report Due (Apr. 27) |
+| 15 | <a href="#wrapup">CI Wrap-up</a> | Final Report Due (Apr. 27) |
 
 * <a href="#steps">Every Time you log into Palmetto</a>
 * <a href="#faq">Frequently Asked Questions (FAQ)</a>
